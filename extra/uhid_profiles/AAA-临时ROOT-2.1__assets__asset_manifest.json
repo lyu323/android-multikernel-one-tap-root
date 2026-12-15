@@ -1,0 +1,98 @@
+[
+  {
+    "name": "payload/kernelsu_patched.ko",
+    "where": "assets",
+    "size": 330664,
+    "sha256": "536b44237f9e41a7426ce9448dc9dfe0cc42e92b719403074078c5613420c6b9"
+  },
+  {
+    "name": "payload/libdfroot.so",
+    "where": "assets",
+    "size": 158168,
+    "sha256": "1852106762b7b06b43723df80f2240f57a7f7f1727a82785620b8705a0f5fa9d"
+  },
+  {
+    "name": "payload/libhybridmount.so",
+    "where": "assets",
+    "size": 390952,
+    "sha256": "1a0802b09d1cf7460a45821e42b5474e0a48b3ee7b888eb7b8a2205f95159c73"
+  },
+  {
+    "name": "payload/libk61223.so",
+    "where": "assets",
+    "size": 473200,
+    "sha256": "19a3922c97c1e23f7b73e3e8d3c0d2ccb5da765227c5ebf71f83d1e298843c60"
+  },
+  {
+    "name": "payload/libk61238.so",
+    "where": "assets",
+    "size": 478384,
+    "sha256": "e906f3a6337805b348e02df43dfb88b0cf060bcaf8e662164978317a02856ac0"
+  },
+  {
+    "name": "payload/libk61258.so",
+    "where": "assets",
+    "size": 528872,
+    "sha256": "673f8221e73aab66f2905790c8f67631d9b989934a837ded5b8838fac112a564"
+  },
+  {
+    "name": "payload/libk61269.so",
+    "where": "assets",
+    "size": 478880,
+    "sha256": "d51f65f67264985b8d0a722c5fbd7c6f4f4f31de4ea098ae545c57a640e17c06"
+  },
+  {
+    "name": "payload/libk61821.so",
+    "where": "assets",
+    "size": 467120,
+    "sha256": "3f6d407df4b9633e64103244f679a90fc6ce67079b07e4f76fab1ca7b19e361b"
+  },
+  {
+    "name": "payload/libk61821x.so",
+    "where": "assets",
+    "size": 480928,
+    "sha256": "d17f820aaeac04bcd61e28257f3514b0cefa4033931499b495e667693559172f"
+  },
+  {
+    "name": "payload/libk66118.so",
+    "where": "assets",
+    "size": 479584,
+    "sha256": "2e73ff392472a9a401caca3b9487c5dcf0e1f7bbfc96817c009a3645fdfa28c8"
+  },
+  {
+    "name": "payload/libk66127.so",
+    "where": "assets",
+    "size": 518560,
+    "sha256": "c27cf735099b0776ab78f23b47cd33bcf9573ebcaa906ef111d952d002404c7a"
+  },
+  {
+    "name": "payload/libksud_universal.so",
+    "where": "assets",
+    "size": 12652520,
+    "sha256": "d14f50dfb36fd27c83cf6ef51ee5193224a5bfff99f0bc3e2e7d6667a11867fd"
+  },
+  {
+    "name": "payload/libown128.so",
+    "where": "assets",
+    "size": 527672,
+    "sha256": "ea91fe673b3527c1ff90091085ff28c064d1238882226fc6e17186ec16e80593"
+  },
+  {
+    "name": "payload/libown128p.so",
+    "where": "assets",
+    "size": 527672,
+    "sha256": "ea78013468bd0c8fccf5cedb030a08d9162d450757288ee5cac15185b75b43d2"
+  },
+  {
+    "name": "payload/libsusfs_guard_lkm_612.so",
+    "where": "assets",
+    "size": 3258016,
+    "sha256": "1f50330ad2597a527ea200dd7f2a5aa21c1b3eb5a845e176b9efbc3322266214"
+  },
+  {
+    "name": "payload/libsusfs_guard_lkm.so",
+    "where": "assets",
+    "size": 3456440,
+    "sha256": "4c944d3f84b386bb03c0aadb4527c4ec74c12fe511c5511884073160c3a88304"
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "own127",
+    "payload": "libown128.so",
+    "kernel": "6.6.127",
+    "cve": "CVE-2026-98260",
+    "priority": 3,
+    "hash": [
+      "abogki573773666"
+    ],
+    "match": [
+      "6.6.127"
+    ],
+    "argv": [
+      "fake",
+      "nofix"
+    ]
+  },
+  {
+    "id": "own127_prev",
+    "payload": "libown128p.so",
+    "kernel": "6.6.127",
+    "cve": "CVE-2026-98260",
+    "priority": 2,
+    "hash": [
+      "abogki558077879"
+    ],
+    "match": [
+      "6.6.127"
+    ],
+    "argv": [
+      "fake",
+      "nofix"
+    ]
+  },
+  {
+    "id": "libk66127",
+    "payload": "libk66127.so",
+    "kernel": "6.6.127",
+    "cve": "CVE-2026-98260",
+    "priority": 1,
+    "hash": [
+      "6.6.127-android15-8-gd489d4ad2a70-abogki567717946-4k"
+    ],
+    "hashOnly": true,
+    "match": [],
+    "argv": []
+  },
+  {
+    "id": "libk66118",
+    "payload": "libk66118.so",
+    "kernel": "6.6.118",
+    "cve": "CVE-2026-98260",
+    "priority": 1,
+    "hash": [
+      "6.6.118-android15-8-g9bc34d5b0c79-abogki537459655-4k",
+      "6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k",
+      "6.6.118-android15-8-gb1422e39c313-abogki552867473-4k"
+    ],
+    "hashOnly": true,
+    "match": [],
+    "argv": []
+  },
+  {
+    "id": "libk61821x",
+    "payload": "libk61821x.so",
+    "kernel": "6.18.21",
+    "cve": "CVE-2026-98260",
+    "priority": 1,
+    "hash": [
+      "6.18.21-android17-5-g284297031c53-abogki555938958-4k",
+      "6.18.21-android17-5-g1d099fcb35e0-abogki540753930-4k",
+      "6.18.21-android17-5-g805aa6adea19-abogki576585092-4k"
+    ],
+    "deny": [
+      "6.18.21-android17-5-g3977fbeb3462-abogki563184321-4k"
+    ],
+    "hashOnly": true,
+    "match": [],
+    "argv": []
+  },
+  {
+    "id": "libk61821",
+    "payload": "libk61821.so",
+    "kernel": "6.18.21",
+    "cve": "CVE-2026-98260",
+    "priority": 1,
+    "hash": [
+      "6.18.21-android17-5-gf957accaf563-ab15926176-4k",
+      "6.18.21-android17-5-g7fcbffcad3e1-ab16353812-4k"
+    ],
+    "hashOnly": true,
+    "match": [],
+    "argv": []
+  },
+  {
+    "id": "libk61269",
+    "payload": "libk61269.so",
+    "kernel": "6.12.69",
+    "cve": "CVE-2026-98260",
+    "priority": 1,
+    "hash": [
+      "6.12.69-android16-6-g242e1a07f878-ab15865446-4k",
+      "6.12.69-android16-6-g5fd39602326e-ab16372235-4k",
+      "6.12.69-android16-6-g586bfab1b9c5-abogki536749445-4k"
+    ],
+    "hashOnly": true,
+    "match": [],
+    "argv": []
+  },
+  {
+    "id": "libk61258",
+    "payload": "libk61258.so",
+    "kernel": "6.12.58",
+    "cve": "CVE-2026-98260",
+    "priority": 1,
+    "hash": [
+      "6.12.58-android16-6-g7704a1ae279b-ab15213644-4k",
+      "6.12.58-android16-6-g0a092cc0037a-abogki521987229-4k",
+      "6.12.58-android16-6-gdd6fd5c98918-abogki543627742-4k",
+      "6.12.58-android16-6-g690108013dcc-abogki576129896-4k"
+    ],
+    "hashOnly": true,
+    "match": [],
+    "argv": []
+  },
+  {
+    "id": "libk61238",
+    "payload": "libk61238.so",
+    "kernel": "6.12.38",
+    "cve": "CVE-2026-98260",
+    "priority": 1,
+    "hash": [
+      "6.12.38-android16-5-g844001fb8721-ab14552068-4k"
+    ],
+    "hashOnly": true,
+    "match": [],
+    "argv": []
+  },
+  {
+    "id": "libk61223",
+    "payload": "libk61223.so",
+    "kernel": "6.12.23",
+    "cve": "CVE-2026-98260",
+    "priority": 1,
+    "hash": [
+      "6.12.23-android16-5-g41f4cb1fa7c7-abogki465038634-4k"
+    ],
+    "hashOnly": true,
+    "match": [],
+    "argv": []
+  },
+  {
+    "id": "dirtyfrag",
+    "payload": "libdfroot.so",
+    "kernel": "*",
+    "cve": "CVE-2026-43284",
+    "priority": 0,
+    "hash": [],
+    "match": [
+      "5.10.",
+      "5.15.",
+      "6.1.",
+      "6.6.",
+      "6.12.",
+      "6.18."
+    ],
+    "argv": []
+  }
+]

@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "id": "k90-6.6.118",
+  "title": "REDMI K90 / 6.6.118-android15 / KernelSU",
+  "source": {
+    "bundle": "onekey (wchain r38)",
+    "symbol_table": "ko_syms.txt 头部 + 全表",
+    "verified_log": "last-run.log: FULLCHAIN done（2026-11-25 23:54）"
+  },
+  "device": {
+    "codename": "k90",
+    "models": [],
+    "kernel_release": "6.6.118-android15-8-g0908354dac1b-ab16143355-4k",
+    "android": "15",
+    "abi": "aarch64",
+    "page_size": 4096,
+    "cpu_count": 8
+  },
+  "manager": {
+    "name": "KernelSU",
+    "package": "me.weishu.kernelsu",
+    "note": "需事先安装 KernelSU 管理器；wchain 会用内置证书给它授权。"
+  },
+  "payloads": {
+    "wchain": {
+      "size": 371024,
+      "md5": "3378dc992e98999bfe1cb02587326df6",
+      "sha256": "09132f67047f88bb9b60e16bc0aa4e285826da18affdfea0a24e1dc185c6ce39",
+      "file": "payloads/wchain.ksu",
+      "remote": "/data/local/tmp/wchain.ksu",
+      "desc": "链路主程序（device-side）"
+    },
+    "module": {
+      "size": 501664,
+      "md5": "46bfe2249da528d717061b5b1ce4cb57",
+      "sha256": "a92e2d28550c28d4ec5821a398630c4f489279d116595ac5e798edfbbe7f69b8",
+      "file": "payloads/kernelsu.ko",
+      "remote": "/data/local/tmp/kernelsu.ko",
+      "desc": "KernelSU LKM，上机后由 wchain 打补丁"
+    },
+    "syms": {
+      "size": 8800,
+      "md5": "92ed9dea32adb35daf82a8090670e2b3",
+      "sha256": "92ef531d080cfd0675349eaea25c8418595315a54f033b8125c4ed3bfc4bf90b",
+      "file": "payloads/ko_syms.txt",
+      "remote": "/data/local/tmp/ko_syms.txt",
+      "desc": "kallsyms 符号表，供 ko 打补丁"
+    }
+  },
+  "symbols": {
+    "file": "symbols.json",
+    "count": 248,
+    "format": "1",
+    "kernel_release": "6.6.118-android15-8-g0908354dac1b-ab16143355-4k"
+  },
+  "chain": {
+    "args": [
+      "--fullchain"
+    ],
+    "remote_dir": "/data/local/tmp",
+    "log_prefix": "k90_run_",
+    "poll_interval_sec": 1,
+    "timeout_sec": 360,
+    "launch": "cd {remote_dir} && (./wchain.ksu {args} < /dev/null > {runlog} 2>&1 &) ; echo launched",
+    "requires_shell": true,
+    "reboot_before_run": false
+  },
+  "verdict": {
+    "done": "[+] FULLCHAIN: done",
+    "fail_prefixes": [
+      "[-] FULLCHAIN:"
+    ],
+    "module_name": "kernelsu",
+    "module_live_path": "/proc/modules",
+    "success_lines": [
+      "FULLCHAIN: done",
+      "KSU: kernelsu is live",
+      "RESTORE_ENFORCE: Enforcing restored",
+      "MIC_RESET:"
+    ],
+    "root_check": [
+      "su",
+      "-c",
+      "id"
+    ],
+    "root_expect": "uid=0(root)"
+  },
+  "notes": [
+    "内核串必须完全一致，否则符号表与 slide 全部对不上，工具会直接拒绝运行。",
+    "模块已加载时禁止重跑：kmalloc-2k 已被 KernelSU 占据，spray 会落空并可能 panic。",
+    "UAF 写入有概率落空；wchain 内部会自动重试，仍失败时请重启设备再跑。"
+  ],
+  "backup_offsets": {
+    "file": "profiles/k90-6.6.118-alt.json",
+    "id": "k90-6.6.118-alt",
+    "note": "同内核的备用偏移量归档（ExtractKit profile / BTF / boot.img），仅用于比对、审计和将来源码级重编译，不改变 wchain 的运行时行为。"
+  },
+  "managers": [
+    {
+      "id": "finasu",
+      "name": "FinaSU",
+      "packages": [
+        "me.weishu.kernelsu"
+      ],
+      "keywords": [
+        "finasu",
+        "kernelsu"
+      ],
+      "adb_paths": [
+        "/data/adb/ksu",
+        "/data/adb/ksud"
+      ],
+      "kmods": [
+        "kernelsu"
+      ],
+      "module": "payloads/kernelsu.ko",
+      "module_md5": "46bfe2249da528d717061b5b1ce4cb57",
+      "module_size": 501664,
+      "syms": "payloads/ko_syms.txt",
+      "syms_md5": "92ed9dea32adb35daf82a8090670e2b3",
+      "syms_size": 8800,
+      "args": [],
+      "verified": true,
+      "note": "K90 onekey 指定管理器：FinaSU（包名沿用 me.weishu.kernelsu）。其余分支本包不做兼容。",
+      "needs": ""
+    }
+  ],
+  "post_root": {
+    "modules": [
+      {
+        "id": "soft_restart_fix",
+        "name": "软重启隐藏/修复",
+        "file": "modules/soft_restart_fix.zip",
+        "md5": "d12320e1e5c04d51b76078b5df4ac686",
+        "size": 767770,
+        "version": "v1.2.4",
+        "requires": "KernelSU",
+        "module_dir": "/data/adb/modules/soft_restart_fix",
+        "install": [
+          "/data/adb/ksud module install {zip}",
+          "/data/adb/ksu/bin/ksud module install {zip}",
+          "ksud module install {zip}"
+        ]
+      }
+    ]
+  }
+}
