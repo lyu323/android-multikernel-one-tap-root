@@ -50,6 +50,9 @@ Using NDK compiler: /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm
 Using compat compiler: /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi31-clang++
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi31-clang++ ../build/native/compat/core/compat/carrier_main.o ../build/native/compat/core/compat/carrier_engine.o -static -pthread -flto -o ../build/native/ghostlock32
 
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResources
+
 > Task :app:compileDebugAidl FROM-CACHE
 WARNING: We recommend using a newer Android Gradle plugin to use compile SDK version 37.2
 
@@ -68,283 +71,275 @@ To suppress this warning, add/update
     android.suppressUnsupportedCompileSdk=37.2
 to this project's gradle.properties.
 
-> Task :app:generateDebugResources
-> Task :app:generateDebugBuildConfig
-> Task :app:processDebugNavigationResources
-> Task :app:javaPreCompileDebug FROM-CACHE
 > Task :app:packageDebugResources
-> Task :app:mergeDebugAssets
+> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :app:processDebugNavigationResources
 
 > Task :buildGhostlockExtract
 [1m[92m    Updating[0m crates.io index
 [1m[92m    Updating[0m git repository `https://github.com/YuKongA/payload_extract_rs`
+[1m[92m Downloading[0m crates ...
+[1m[92m  Downloaded[0m adler2 v2.0.1
+[1m[92m  Downloaded[0m alloc-no-stdlib v2.0.4
+[1m[92m  Downloaded[0m aho-corasick v1.1.5
+[1m[92m  Downloaded[0m alloc-stdlib v0.2.4
+[1m[92m  Downloaded[0m anstream v1.0.0
+[1m[92m  Downloaded[0m block-buffer v0.12.1
+[1m[92m  Downloaded[0m colorchoice v1.0.5
+[1m[92m  Downloaded[0m crypto-common v0.2.2
+[1m[92m  Downloaded[0m equivalent v1.0.2
+[1m[92m  Downloaded[0m is_terminal_polyfill v1.70.2
+[1m[92m  Downloaded[0m anstyle-query v1.1.5
+[1m[92m  Downloaded[0m hex v0.4.3
+[1m[92m  Downloaded[0m itoa v1.0.18
+[1m[92m  Downloaded[0m clap_lex v1.1.1
+[1m[92m  Downloaded[0m radium v0.7.0
+[1m[92m  Downloaded[0m cfg-if v1.0.5
+[1m[92m  Downloaded[0m bsdiff-android v0.0.2
+[1m[92m  Downloaded[0m cpufeatures v0.3.1
+[1m[92m  Downloaded[0m errno v0.3.14
+[1m[92m  Downloaded[0m multimap v0.10.1
+[1m[92m  Downloaded[0m protoc-bin-vendored v3.2.0
+[1m[92m  Downloaded[0m funty v2.0.0
+[1m[92m  Downloaded[0m heck v0.5.0
+[1m[92m  Downloaded[0m twox-hash v2.1.4
+[1m[92m  Downloaded[0m anstyle v1.0.14
+[1m[92m  Downloaded[0m autocfg v1.5.1
+[1m[92m  Downloaded[0m crossbeam-deque v0.8.8
+[1m[92m  Downloaded[0m strsim v0.11.1
+[1m[92m  Downloaded[0m jobserver v0.1.35
+[1m[92m  Downloaded[0m pkg-config v0.3.34
+[1m[92m  Downloaded[0m prost-derive v0.14.4
+[1m[92m  Downloaded[0m shlex v2.0.1
+[1m[92m  Downloaded[0m digest v0.11.3
+[1m[92m  Downloaded[0m fastrand v2.5.0
+[1m[92m  Downloaded[0m find-msvc-tools v0.1.12
+[1m[92m  Downloaded[0m fixedbitset v0.5.7
+[1m[92m  Downloaded[0m foldhash v0.1.5
+[1m[92m  Downloaded[0m quote v1.0.47
+[1m[92m  Downloaded[0m simd-adler32 v0.3.10
+[1m[92m  Downloaded[0m thiserror-impl v2.0.20
+[1m[92m  Downloaded[0m anstyle-parse v1.0.0
+[1m[92m  Downloaded[0m clap_derive v4.6.7
+[1m[92m  Downloaded[0m console v0.16.6
+[1m[92m  Downloaded[0m crc32fast v1.5.2
+[1m[92m  Downloaded[0m crossbeam-epoch v0.9.21
+[1m[92m  Downloaded[0m crossbeam-utils v0.8.23
+[1m[92m  Downloaded[0m either v1.18.0
+[1m[92m  Downloaded[0m hybrid-array v0.4.15
+[1m[92m  Downloaded[0m lz4_flex v0.14.0
+[1m[92m  Downloaded[0m memmap2 v0.9.11
+[1m[92m  Downloaded[0m prost v0.14.4
+[1m[92m  Downloaded[0m prost-build v0.14.4
+[1m[92m  Downloaded[0m serde_core v1.0.229
+[1m[92m  Downloaded[0m serde_derive v1.0.229
+[1m[92m  Downloaded[0m sha2 v0.11.0
+[1m[92m  Downloaded[0m anyhow v1.0.104
+[1m[92m  Downloaded[0m bitflags v2.13.2
+[1m[92m  Downloaded[0m bzip2 v0.6.1
+[1m[92m  Downloaded[0m indicatif v0.18.6
+[1m[92m  Downloaded[0m log v0.4.34
+[1m[92m  Downloaded[0m num-traits v0.2.19
+[1m[92m  Downloaded[0m prost-types v0.14.4
+[1m[92m  Downloaded[0m bytes v1.12.1
+[1m[92m  Downloaded[0m clap v4.6.7
+[1m[92m  Downloaded[0m flate2 v1.1.10
+[1m[92m  Downloaded[0m libbz2-rs-sys v0.2.5
+[1m[92m  Downloaded[0m miniz_oxide v0.9.1
+[1m[92m  Downloaded[0m once_cell v1.21.4
+[1m[92m  Downloaded[0m proc-macro2 v1.0.107
+[1m[92m  Downloaded[0m rayon-core v1.13.0
+[1m[92m  Downloaded[0m serde v1.0.229
+[1m[92m  Downloaded[0m cc v1.4.6
+[1m[92m  Downloaded[0m memchr v2.8.3
+[1m[92m  Downloaded[0m prettyplease v0.2.37
+[1m[92m  Downloaded[0m indexmap v2.14.2
+[1m[92m  Downloaded[0m unit-prefix v0.5.2
+[1m[92m  Downloaded[0m hashbrown v0.15.5
+[1m[92m  Downloaded[0m serde_json v1.0.151
+[1m[92m  Downloaded[0m hashbrown v0.17.1
+[1m[92m  Downloaded[0m itertools v0.14.0
+[1m[92m  Downloaded[0m regex v1.13.1
+[1m[92m  Downloaded[0m brotli-decompressor v5.0.3
+[1m[92m  Downloaded[0m clap_builder v4.6.7
+[1m[92m  Downloaded[0m rayon v1.12.0
+[1m[92m  Downloaded[0m portable-atomic v1.15.0
+[1m[92m  Downloaded[0m bitvec v1.1.1
+[1m[92m  Downloaded[0m tap v1.0.1
+[1m[92m  Downloaded[0m syn v3.0.6
+[1m[92m  Downloaded[0m regex-syntax v0.8.11
+[1m[92m  Downloaded[0m terminal_size v0.4.4
+[1m[92m  Downloaded[0m rustix v1.1.5
+[1m[92m  Downloaded[0m utf8parse v0.2.2
+[1m[92m  Downloaded[0m regex-automata v0.4.18
+[1m[92m  Downloaded[0m bzip2-sys v0.1.13+1.0.8
+[1m[92m  Downloaded[0m thiserror v2.0.20
+[1m[92m  Downloaded[0m wyz v0.5.1
+[1m[92m  Downloaded[0m zmij v1.0.23
+[1m[92m  Downloaded[0m zstd-safe v7.3.0
+[1m[92m  Downloaded[0m lzma-sys v0.1.20
+[1m[92m  Downloaded[0m brotli v8.0.4
+[1m[92m  Downloaded[0m xz2 v0.1.7
+[1m[92m  Downloaded[0m petgraph v0.8.3
+[1m[92m  Downloaded[0m tempfile v3.27.0
+[1m[92m  Downloaded[0m yaxpeax-arch v0.3.2
+[1m[92m  Downloaded[0m libc v0.2.189
+[1m[92m  Downloaded[0m zstd v0.13.3
+[1m[92m  Downloaded[0m unicode-ident v1.0.25
+[1m[92m  Downloaded[0m typed-path v0.12.3
+[1m[92m  Downloaded[0m typenum v1.20.1
+[1m[92m  Downloaded[0m yaxpeax-arm v0.5.0
+[1m[92m  Downloaded[0m zip v8.6.0
+[1m[92m  Downloaded[0m zlib-rs v0.6.8
+[1m[92m  Downloaded[0m syn v2.0.119
+[1m[92m  Downloaded[0m unicode-width v0.2.2
+[1m[92m  Downloaded[0m zstd-sys v2.1.0+zstd.1.5.7
+[1m[92m  Downloaded[0m protoc-bin-vendored-macos-aarch_64 v3.2.0
+[1m[92m  Downloaded[0m protoc-bin-vendored-macos-x86_64 v3.2.0
+[1m[92m  Downloaded[0m linux-raw-sys v0.12.1
+[1m[92m  Downloaded[0m protoc-bin-vendored-win32 v3.2.0
 
-> Task :app:compressDebugAssets FROM-CACHE
-> Task :app:desugarDebugFileDependencies FROM-CACHE
+> Task :app:parseDebugLocalResources
 
 > Task :buildGhostlockNative
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=gnu11 -c core/profile/json.c -o ../build/native/core/profile/json.o
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=gnu11 -c core/vrko/vrko_tag.c -o ../build/native/core/vrko/vrko_tag.o
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/main.cpp -o ../build/native/core/main.o
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/attack/ops.cpp -o ../build/native/core/attack/ops.o
 
+> Task :app:generateDebugRFile
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets FROM-CACHE
+> Task :app:desugarDebugFileDependencies FROM-CACHE
 > Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
 > Task :app:compileDebugNavigationResources FROM-CACHE
-> Task :app:parseDebugLocalResources
-> Task :app:generateDebugRFile
 
 > Task :buildGhostlockExtract
-[1m[92m Downloading[0m crates ...
-[1m[92m  Downloaded[0m crypto-common v0.2.2
-[1m[92m  Downloaded[0m prost-build v0.14.4
-[1m[92m  Downloaded[0m libc v0.2.189
-[1m[92m  Downloaded[0m thiserror v2.0.20
-[1m[92m  Downloaded[0m unit-prefix v0.5.2
-[1m[92m  Downloaded[0m thiserror-impl v2.0.20
-[1m[92m  Downloaded[0m xz2 v0.1.7
-[1m[92m  Downloaded[0m zmij v1.0.23
-[1m[92m  Downloaded[0m typenum v1.20.1
-[1m[92m  Downloaded[0m utf8parse v0.2.2
-[1m[92m  Downloaded[0m wyz v0.5.1
-[1m[92m  Downloaded[0m zstd-safe v7.3.0
-[1m[92m  Downloaded[0m twox-hash v2.1.4
-[1m[92m  Downloaded[0m crossbeam-deque v0.8.8
-[1m[92m  Downloaded[0m terminal_size v0.4.4
-[1m[92m  Downloaded[0m tap v1.0.1
-[1m[92m  Downloaded[0m zstd v0.13.3
-[1m[92m  Downloaded[0m anstyle-query v1.1.5
-[1m[92m  Downloaded[0m clap_derive v4.6.7
-[1m[92m  Downloaded[0m cc v1.4.6
-[1m[92m  Downloaded[0m tempfile v3.27.0
-[1m[92m  Downloaded[0m yaxpeax-arch v0.3.2
-[1m[92m  Downloaded[0m bitflags v2.13.2
-[1m[92m  Downloaded[0m equivalent v1.0.2
-[1m[92m  Downloaded[0m unicode-ident v1.0.25
-[1m[92m  Downloaded[0m zip v8.6.0
-[1m[92m  Downloaded[0m fixedbitset v0.5.7
-[1m[92m  Downloaded[0m anyhow v1.0.104
-[1m[92m  Downloaded[0m crossbeam-utils v0.8.23
-[1m[92m  Downloaded[0m typed-path v0.12.3
-[1m[92m  Downloaded[0m cfg-if v1.0.5
-[1m[92m  Downloaded[0m digest v0.11.3
-[1m[92m  Downloaded[0m yaxpeax-arm v0.5.0
-[1m[92m  Downloaded[0m zlib-rs v0.6.8
-[1m[92m  Downloaded[0m crossbeam-epoch v0.9.21
-[1m[92m  Downloaded[0m funty v2.0.0
-[1m[92m  Downloaded[0m unicode-width v0.2.2
-[1m[92m  Downloaded[0m syn v2.0.119
-[1m[92m  Downloaded[0m syn v3.0.6
-[1m[92m  Downloaded[0m errno v0.3.14
-[1m[92m  Downloaded[0m fastrand v2.5.0
-[1m[92m  Downloaded[0m zstd-sys v2.1.0+zstd.1.5.7
-[1m[92m  Downloaded[0m cpufeatures v0.3.1
-[1m[92m  Downloaded[0m hex v0.4.3
-[1m[92m  Downloaded[0m is_terminal_polyfill v1.70.2
-[1m[92m  Downloaded[0m itoa v1.0.18
-[1m[92m  Downloaded[0m console v0.16.6
-[1m[92m  Downloaded[0m jobserver v0.1.35
-[1m[92m  Downloaded[0m autocfg v1.5.1
-[1m[92m  Downloaded[0m multimap v0.10.1
-[1m[92m  Downloaded[0m block-buffer v0.12.1
-[1m[92m  Downloaded[0m bsdiff-android v0.0.2
-[1m[92m  Downloaded[0m colorchoice v1.0.5
-[1m[92m  Downloaded[0m either v1.18.0
-[1m[92m  Downloaded[0m strsim v0.11.1
-[1m[92m  Downloaded[0m adler2 v2.0.1
-[1m[92m  Downloaded[0m clap_lex v1.1.1
-[1m[92m  Downloaded[0m radium v0.7.0
-[1m[92m  Downloaded[0m bzip2 v0.6.1
-[1m[92m  Downloaded[0m crc32fast v1.5.2
-[1m[92m  Downloaded[0m protoc-bin-vendored v3.2.0
-[1m[92m  Downloaded[0m heck v0.5.0
-[1m[92m  Downloaded[0m alloc-stdlib v0.2.4
-[1m[92m  Downloaded[0m simd-adler32 v0.3.10
-[1m[92m  Downloaded[0m alloc-no-stdlib v2.0.4
-[1m[92m  Downloaded[0m anstyle v1.0.14
-[1m[92m  Downloaded[0m prost-derive v0.14.4
-[1m[92m  Downloaded[0m shlex v2.0.1
-[1m[92m  Downloaded[0m anstyle-parse v1.0.0
-[1m[92m  Downloaded[0m memmap2 v0.9.11
-[1m[92m  Downloaded[0m pkg-config v0.3.34
-[1m[92m  Downloaded[0m foldhash v0.1.5
-[1m[92m  Downloaded[0m hybrid-array v0.4.15
-[1m[92m  Downloaded[0m prost v0.14.4
-[1m[92m  Downloaded[0m quote v1.0.47
-[1m[92m  Downloaded[0m serde_derive v1.0.229
-[1m[92m  Downloaded[0m sha2 v0.11.0
-[1m[92m  Downloaded[0m anstream v1.0.0
-[1m[92m  Downloaded[0m find-msvc-tools v0.1.12
-[1m[92m  Downloaded[0m flate2 v1.1.10
-[1m[92m  Downloaded[0m libbz2-rs-sys v0.2.5
-[1m[92m  Downloaded[0m lz4_flex v0.14.0
-[1m[92m  Downloaded[0m prost-types v0.14.4
-[1m[92m  Downloaded[0m log v0.4.34
-[1m[92m  Downloaded[0m memchr v2.8.3
-[1m[92m  Downloaded[0m num-traits v0.2.19
-[1m[92m  Downloaded[0m once_cell v1.21.4
-[1m[92m  Downloaded[0m proc-macro2 v1.0.107
-[1m[92m  Downloaded[0m rayon-core v1.13.0
-[1m[92m  Downloaded[0m serde_core v1.0.229
-[1m[92m  Downloaded[0m bytes v1.12.1
-[1m[92m  Downloaded[0m clap v4.6.7
-[1m[92m  Downloaded[0m indexmap v2.14.2
-[1m[92m  Downloaded[0m indicatif v0.18.6
-[1m[92m  Downloaded[0m miniz_oxide v0.9.1
-[1m[92m  Downloaded[0m prettyplease v0.2.37
-[1m[92m  Downloaded[0m serde v1.0.229
-[1m[92m  Downloaded[0m itertools v0.14.0
-[1m[92m  Downloaded[0m serde_json v1.0.151
-[1m[92m  Downloaded[0m hashbrown v0.15.5
-[1m[92m  Downloaded[0m regex v1.13.1
-[1m[92m  Downloaded[0m clap_builder v4.6.7
-[1m[92m  Downloaded[0m hashbrown v0.17.1
-[1m[92m  Downloaded[0m brotli-decompressor v5.0.3
-[1m[92m  Downloaded[0m rayon v1.12.0
-[1m[92m  Downloaded[0m aho-corasick v1.1.5
-[1m[92m  Downloaded[0m portable-atomic v1.15.0
-[1m[92m  Downloaded[0m bitvec v1.1.1
-[1m[92m  Downloaded[0m regex-syntax v0.8.11
-[1m[92m  Downloaded[0m rustix v1.1.5
-[1m[92m  Downloaded[0m bzip2-sys v0.1.13+1.0.8
-[1m[92m  Downloaded[0m regex-automata v0.4.18
-[1m[92m  Downloaded[0m brotli v8.0.4
-[1m[92m  Downloaded[0m lzma-sys v0.1.20
-[1m[92m  Downloaded[0m petgraph v0.8.3
-[1m[92m  Downloaded[0m protoc-bin-vendored-macos-aarch_64 v3.2.0
-[1m[92m  Downloaded[0m protoc-bin-vendored-macos-x86_64 v3.2.0
-[1m[92m  Downloaded[0m linux-raw-sys v0.12.1
 [1m[92m  Downloaded[0m protoc-bin-vendored-linux-aarch_64 v3.2.0
 [1m[92m  Downloaded[0m protoc-bin-vendored-linux-x86_64 v3.2.0
-[1m[92m  Downloaded[0m protoc-bin-vendored-win32 v3.2.0
-[1m[92m  Downloaded[0m protoc-bin-vendored-linux-ppcle_64 v3.2.0
 [1m[92m  Downloaded[0m protoc-bin-vendored-linux-x86_32 v3.2.0
+[1m[92m  Downloaded[0m protoc-bin-vendored-linux-ppcle_64 v3.2.0
 [1m[92m  Downloaded[0m protoc-bin-vendored-linux-s390_64 v3.2.0
 [1m[92m   Compiling[0m libc v0.2.189
 [1m[92m   Compiling[0m proc-macro2 v1.0.107
 [1m[92m   Compiling[0m quote v1.0.47
 [1m[92m   Compiling[0m unicode-ident v1.0.25
+[1m[92m   Compiling[0m find-msvc-tools v0.1.12
+[1m[92m   Compiling[0m anyhow v1.0.104
+[1m[92m   Compiling[0m shlex v2.0.1
+[1m[92m   Compiling[0m pkg-config v0.3.34
+[1m[92m   Compiling[0m syn v3.0.6
+[1m[92m   Compiling[0m syn v2.0.119
+[1m[92m   Compiling[0m either v1.18.0
+[1m[92m   Compiling[0m jobserver v0.1.35
+[1m[92m   Compiling[0m itertools v0.14.0
+[1m[92m   Compiling[0m cc v1.4.6
 
 > Task :app:mergeDebugResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug FROM-CACHE
 
 > Task :buildGhostlockNative
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/attack/ops.cpp -o ../build/native/core/attack/ops.o
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/profile/entry.cpp -o ../build/native/core/profile/entry.o
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/memory/address_space.cpp -o ../build/native/core/memory/address_space.o
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/memory/heap_context.cpp -o ../build/native/core/memory/heap_context.o
 
 > Task :app:processDebugMainManifest
 > Task :app:processDebugManifest
 > Task :app:processDebugManifestForPackage
 
-> Task :buildGhostlockExtract
-[1m[92m   Compiling[0m shlex v2.0.1
+> Task :buildGhostlockNative
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/memory/address_space.cpp -o ../build/native/core/memory/address_space.o
 
 > Task :app:processDebugResources
 > Task :app:checkDebugDuplicateClasses
 
-> Task :buildGhostlockNative
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/race/pi_race.cpp -o ../build/native/core/race/pi_race.o
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/route/route_controller.cpp -o ../build/native/core/route/route_controller.o
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/route/route_middleware.cpp -o ../build/native/core/route/route_middleware.o
+> Task :buildGhostlockExtract
+[1m[92m   Compiling[0m crossbeam-utils v0.8.23
+[1m[92m   Compiling[0m rustix v1.1.5
+[1m[92m   Compiling[0m crossbeam-epoch v0.9.21
+[1m[92m   Compiling[0m serde_core v1.0.229
+[1m[92m   Compiling[0m zstd-sys v2.1.0+zstd.1.5.7
 
 > Task :app:mergeExtDexDebug FROM-CACHE
 > Task :app:mergeLibDexDebug FROM-CACHE
 
-> Task :buildGhostlockExtract
-[1m[92m   Compiling[0m find-msvc-tools v0.1.12
-[1m[92m   Compiling[0m anyhow v1.0.104
-[1m[92m   Compiling[0m pkg-config v0.3.34
-[1m[92m   Compiling[0m either v1.18.0
-[1m[92m   Compiling[0m jobserver v0.1.35
-[1m[92m   Compiling[0m itertools v0.14.0
-[1m[92m   Compiling[0m syn v3.0.6
-[1m[92m   Compiling[0m cc v1.4.6
-[1m[92m   Compiling[0m syn v2.0.119
+> Task :buildGhostlockNative
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/memory/heap_context.cpp -o ../build/native/core/memory/heap_context.o
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/race/pi_race.cpp -o ../build/native/core/race/pi_race.o
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/route/route_controller.cpp -o ../build/native/core/route/route_controller.o
 
 > Task :buildTimerTool
 Using timer compiler: /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang -O2 -g -Wall -Wextra -Wno-unused-parameter -static \
   -Itimer -Icore -I../build/native -o ../build/native/timer timer/timer.c timer/profile_fields.c core/profile/json.c core/vrko/vrko_tag.c -lz -pthread
 
-> Task :buildGhostlockNative
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/race/threads.cpp -o ../build/native/core/race/threads.o
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/route/tcp_zerocopy_route.cpp -o ../build/native/core/route/tcp_zerocopy_route.o
-
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-
 > Task :buildGhostlockExtract
-[1m[92m   Compiling[0m crossbeam-utils v0.8.23
-[1m[92m   Compiling[0m crossbeam-epoch v0.9.21
-[1m[92m   Compiling[0m rustix v1.1.5
-[1m[92m   Compiling[0m serde_core v1.0.229
-[1m[92m   Compiling[0m zstd-sys v2.1.0+zstd.1.5.7
-[1m[92m   Compiling[0m prettyplease v0.2.37
 [1m[92m   Compiling[0m memchr v2.8.3
 [1m[92m   Compiling[0m typenum v1.20.1
 [1m[92m   Compiling[0m crossbeam-deque v0.8.8
 [1m[92m   Compiling[0m regex-syntax v0.8.11
-[1m[92m   Compiling[0m heck v0.5.0
 [1m[92m   Compiling[0m linux-raw-sys v0.12.1
 [1m[92m   Compiling[0m equivalent v1.0.2
 [1m[92m   Compiling[0m bitflags v2.13.2
 [1m[92m   Compiling[0m bytes v1.12.1
 [1m[92m   Compiling[0m foldhash v0.1.5
+
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+
+> Task :buildGhostlockNative
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/route/route_middleware.cpp -o ../build/native/core/route/route_middleware.o
+
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :buildGhostlockExtract
 [1m[92m   Compiling[0m hashbrown v0.17.1
-[1m[92m   Compiling[0m regex-automata v0.4.18
-[1m[92m   Compiling[0m indexmap v2.14.2
 [1m[92m   Compiling[0m prost-derive v0.14.4
+[1m[92m   Compiling[0m heck v0.5.0
+[1m[92m   Compiling[0m prettyplease v0.2.37
+[1m[92m   Compiling[0m indexmap v2.14.2
+[1m[92m   Compiling[0m regex-automata v0.4.18
 [1m[92m   Compiling[0m hashbrown v0.15.5
-[1m[92m   Compiling[0m hybrid-array v0.4.15
 [1m[92m   Compiling[0m prost v0.14.4
+[1m[92m   Compiling[0m hybrid-array v0.4.15
 [1m[92m   Compiling[0m errno v0.3.14
 [1m[92m   Compiling[0m autocfg v1.5.1
-[1m[92m   Compiling[0m alloc-no-stdlib v2.0.4
-[1m[92m   Compiling[0m serde v1.0.229
-[1m[92m   Compiling[0m crc32fast v1.5.2
-[1m[92m   Compiling[0m fixedbitset v0.5.7
-[1m[92m   Compiling[0m utf8parse v0.2.2
 [1m[92m   Compiling[0m cfg-if v1.0.5
+[1m[92m   Compiling[0m serde v1.0.229
+[1m[92m   Compiling[0m fixedbitset v0.5.7
 [1m[92m   Compiling[0m fastrand v2.5.0
 [1m[92m   Compiling[0m rayon-core v1.13.0
+[1m[92m   Compiling[0m utf8parse v0.2.2
+[1m[92m   Compiling[0m alloc-no-stdlib v2.0.4
 [1m[92m   Compiling[0m once_cell v1.21.4
+[1m[92m   Compiling[0m crc32fast v1.5.2
 [1m[92m   Compiling[0m tempfile v3.27.0
-[1m[92m   Compiling[0m petgraph v0.8.3
-[1m[92m   Compiling[0m anstyle-parse v1.0.0
-[1m[92m   Compiling[0m num-traits v0.2.19
 [1m[92m   Compiling[0m alloc-stdlib v0.2.4
+[1m[92m   Compiling[0m anstyle-parse v1.0.0
+[1m[92m   Compiling[0m petgraph v0.8.3
+[1m[92m   Compiling[0m num-traits v0.2.19
 [1m[92m   Compiling[0m prost-types v0.14.4
 [1m[92m   Compiling[0m regex v1.13.1
 [1m[92m   Compiling[0m serde_derive v1.0.229
 [1m[92m   Compiling[0m lzma-sys v0.1.20
-[1m[92m   Compiling[0m protoc-bin-vendored-macos-aarch_64 v3.2.0
 [1m[92m   Compiling[0m protoc-bin-vendored-linux-ppcle_64 v3.2.0
-[1m[92m   Compiling[0m anstyle-query v1.1.5
 [1m[92m   Compiling[0m protoc-bin-vendored-macos-x86_64 v3.2.0
 [1m[92m   Compiling[0m portable-atomic v1.15.0
-[1m[92m   Compiling[0m protoc-bin-vendored-linux-s390_64 v3.2.0
+[1m[92m   Compiling[0m anstyle-query v1.1.5
 [1m[92m   Compiling[0m radium v0.7.0
+[1m[92m   Compiling[0m protoc-bin-vendored-linux-s390_64 v3.2.0
 [1m[92m   Compiling[0m log v0.4.34
 [1m[92m   Compiling[0m protoc-bin-vendored-win32 v3.2.0
 [1m[92m   Compiling[0m zstd-safe v7.3.0
 [1m[92m   Compiling[0m protoc-bin-vendored-linux-x86_32 v3.2.0
 [1m[92m   Compiling[0m multimap v0.10.1
 [1m[92m   Compiling[0m zmij v1.0.23
-[1m[92m   Compiling[0m is_terminal_polyfill v1.70.2
-[1m[92m   Compiling[0m protoc-bin-vendored-linux-x86_64 v3.2.0
-[1m[92m   Compiling[0m anstyle v1.0.14
-[1m[92m   Compiling[0m protoc-bin-vendored-linux-aarch_64 v3.2.0
-[1m[92m   Compiling[0m colorchoice v1.0.5
-[1m[92m   Compiling[0m anstream v1.0.0
-[1m[92m   Compiling[0m protoc-bin-vendored v3.2.0
-[1m[92m   Compiling[0m prost-build v0.14.4
 
 > Task :app:compileDebugKotlin
 
 > Task :buildGhostlockNative
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/race/threads.cpp -o ../build/native/core/race/threads.o
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/route/tcp_zerocopy_route.cpp -o ../build/native/core/route/tcp_zerocopy_route.o
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/route/select_stack_route.cpp -o ../build/native/core/route/select_stack_route.o
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/route/multicast_waiter_route.cpp -o ../build/native/core/route/multicast_waiter_route.o
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/route/lock_anchor.cpp -o ../build/native/core/route/lock_anchor.o
@@ -360,54 +355,50 @@ Using timer compiler: /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/ll
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/session/root_child_frontend.cpp -o ../build/native/core/session/root_child_frontend.o
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/session/dirtyfrag_stage.cpp -o ../build/native/core/session/dirtyfrag_stage.o
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/session/backend/cve_2026_43499_backend.cpp -o ../build/native/core/session/backend/cve_2026_43499_backend.o
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/session/handoff_probe.cpp -o ../build/native/core/session/handoff_probe.o
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/session/victim_process.cpp -o ../build/native/core/session/victim_process.o
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/session/victim_context.cpp -o ../build/native/core/session/victim_context.o
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/support/native_resource.cpp -o ../build/native/core/support/native_resource.o
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/support/run_state.cpp -o ../build/native/core/support/run_state.o
-Using NDK compiler: /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang
-Using NDK C++ compiler/linker: /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++
-Target config: kernel/target.h
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ ../build/native/core/profile/json.o ../build/native/core/vrko/vrko_tag.o ../build/native/core/main.o ../build/native/core/attack/ops.o ../build/native/core/profile/entry.o ../build/native/core/memory/address_space.o ../build/native/core/memory/heap_context.o ../build/native/core/race/pi_race.o ../build/native/core/route/route_controller.o ../build/native/core/route/route_middleware.o ../build/native/core/race/threads.o ../build/native/core/route/tcp_zerocopy_route.o ../build/native/core/route/select_stack_route.o ../build/native/core/route/multicast_waiter_route.o ../build/native/core/route/lock_anchor.o ../build/native/core/route/sigreturn_route.o ../build/native/core/route/compat_bitmap.o ../build/native/core/route/compat_carrier.o ../build/native/core/memory/payload_builder.o ../build/native/core/session/runtime_config.o ../build/native/core/session/cpu_select.o ../build/native/core/profile/json_profile.o ../build/native/core/support/util.o ../build/native/core/session/exploit_session.o ../build/native/core/session/root_child_frontend.o ../build/native/core/session/dirtyfrag_stage.o ../build/native/core/session/backend/cve_2026_43499_backend.o ../build/native/core/session/handoff_probe.o ../build/native/core/session/victim_process.o ../build/native/core/session/victim_context.o ../build/native/core/support/native_resource.o ../build/native/core/support/run_state.o -fPIE -pie -pthread -flto -static-libstdc++ -o ../build/native/ghostlock
 
 > Task :buildGhostlockExtract
-[1m[92m   Compiling[0m brotli-decompressor v5.0.3
+[1m[92m   Compiling[0m is_terminal_polyfill v1.70.2
+[1m[92m   Compiling[0m protoc-bin-vendored-linux-x86_64 v3.2.0
+[1m[92m   Compiling[0m protoc-bin-vendored-linux-aarch_64 v3.2.0
+[1m[92m   Compiling[0m anstyle v1.0.14
+[1m[92m   Compiling[0m protoc-bin-vendored-macos-aarch_64 v3.2.0
+[1m[92m   Compiling[0m colorchoice v1.0.5
+[1m[92m   Compiling[0m anstream v1.0.0
+[1m[92m   Compiling[0m protoc-bin-vendored v3.2.0
+[1m[92m   Compiling[0m prost-build v0.14.4
 [1m[92m   Compiling[0m terminal_size v0.4.4
+[1m[92m   Compiling[0m brotli-decompressor v5.0.3
 [1m[92m   Compiling[0m block-buffer v0.12.1
 [1m[92m   Compiling[0m crypto-common v0.2.2
-[1m[92m   Compiling[0m tap v1.0.1
 [1m[92m   Compiling[0m clap_lex v1.1.1
 [1m[92m   Compiling[0m thiserror v2.0.20
 [1m[92m   Compiling[0m strsim v0.11.1
 [1m[92m   Compiling[0m serde_json v1.0.151
 [1m[92m   Compiling[0m libbz2-rs-sys v0.2.5
 [1m[92m   Compiling[0m unicode-width v0.2.2
-[1m[92m   Compiling[0m console v0.16.6
+[1m[92m   Compiling[0m tap v1.0.1
+[1m[92m   Compiling[0m wyz v0.5.1
 [1m[92m   Compiling[0m bzip2 v0.6.1
+[1m[92m   Compiling[0m console v0.16.6
 [1m[92m   Compiling[0m rayon v1.12.0
 [1m[92m   Compiling[0m clap_builder v4.6.7
-[1m[92m   Compiling[0m wyz v0.5.1
 [1m[92m   Compiling[0m digest v0.11.3
 [1m[92m   Compiling[0m brotli v8.0.4
 [1m[92m   Compiling[0m payload-extract v0.1.1 (https://github.com/YuKongA/payload_extract_rs?rev=5534f07298d9f366d6a71daf52cb09141ed96a8a#5534f072)
 [1m[92m   Compiling[0m clap_derive v4.6.7
 [1m[92m   Compiling[0m thiserror-impl v2.0.20
 [1m[92m   Compiling[0m aho-corasick v1.1.5
-
-> Task :prepareGhostlockJniLibs
-
-> Task :buildGhostlockExtract
 [1m[92m   Compiling[0m cpufeatures v0.3.1
-[1m[92m   Compiling[0m funty v2.0.0
-[1m[92m   Compiling[0m adler2 v2.0.1
-[1m[92m   Compiling[0m typed-path v0.12.3
 [1m[92m   Compiling[0m simd-adler32 v0.3.10
+[1m[92m   Compiling[0m typed-path v0.12.3
 [1m[92m   Compiling[0m unit-prefix v0.5.2
 [1m[92m   Compiling[0m itoa v1.0.18
-[1m[92m   Compiling[0m indicatif v0.18.6
-[1m[92m   Compiling[0m zip v8.6.0
+[1m[92m   Compiling[0m funty v2.0.0
+[1m[92m   Compiling[0m adler2 v2.0.1
 [1m[92m   Compiling[0m miniz_oxide v0.9.1
 [1m[92m   Compiling[0m bitvec v1.1.1
+[1m[92m   Compiling[0m zip v8.6.0
+[1m[92m   Compiling[0m indicatif v0.18.6
 [1m[92m   Compiling[0m clap v4.6.7
 [1m[92m   Compiling[0m xz2 v0.1.7
 [1m[92m   Compiling[0m sha2 v0.11.0
@@ -421,6 +412,19 @@ Target config: kernel/target.h
 [1m[92m   Compiling[0m flate2 v1.1.10
 [1m[92m   Compiling[0m ghostlock-extract v0.1.0 (/home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/tools/extract_rs)
 
+> Task :buildGhostlockNative
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/session/handoff_probe.cpp -o ../build/native/core/session/handoff_probe.o
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/session/victim_process.cpp -o ../build/native/core/session/victim_process.o
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/session/victim_context.cpp -o ../build/native/core/session/victim_context.o
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/support/native_resource.cpp -o ../build/native/core/support/native_resource.o
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/support/run_state.cpp -o ../build/native/core/support/run_state.o
+Using NDK compiler: /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang
+Using NDK C++ compiler/linker: /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++
+Target config: kernel/target.h
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ ../build/native/core/profile/json.o ../build/native/core/vrko/vrko_tag.o ../build/native/core/main.o ../build/native/core/attack/ops.o ../build/native/core/profile/entry.o ../build/native/core/memory/address_space.o ../build/native/core/memory/heap_context.o ../build/native/core/race/pi_race.o ../build/native/core/route/route_controller.o ../build/native/core/route/route_middleware.o ../build/native/core/race/threads.o ../build/native/core/route/tcp_zerocopy_route.o ../build/native/core/route/select_stack_route.o ../build/native/core/route/multicast_waiter_route.o ../build/native/core/route/lock_anchor.o ../build/native/core/route/sigreturn_route.o ../build/native/core/route/compat_bitmap.o ../build/native/core/route/compat_carrier.o ../build/native/core/memory/payload_builder.o ../build/native/core/session/runtime_config.o ../build/native/core/session/cpu_select.o ../build/native/core/profile/json_profile.o ../build/native/core/support/util.o ../build/native/core/session/exploit_session.o ../build/native/core/session/root_child_frontend.o ../build/native/core/session/dirtyfrag_stage.o ../build/native/core/session/backend/cve_2026_43499_backend.o ../build/native/core/session/handoff_probe.o ../build/native/core/session/victim_process.o ../build/native/core/session/victim_context.o ../build/native/core/support/native_resource.o ../build/native/core/support/run_state.o -fPIE -pie -pthread -flto -static-libstdc++ -o ../build/native/ghostlock
+
+> Task :prepareGhostlockJniLibs
+
 > Task :app:compileDebugKotlin
 w: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/data/AndroidGhostlockRepository.kt:364:87 Condition is always 'true'.
 w: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/data/ManagerScanner.kt:48:26 'fun getInstallerPackageName(p0: String): String?' is deprecated. Deprecated in Java.
@@ -433,11 +437,11 @@ w: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel
 > Task :app:mergeDebugJavaResource
 > Task :app:compileDebugJavaWithJavac
 > Task :app:dexBuilderDebug
-> Task :app:mergeDebugGlobalSynthetics
+> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
 > Task :app:mergeProjectDexDebug
 
 > Task :buildGhostlockExtract
-[1m[92m    Finished[0m `release` profile [optimized] target(s) in 1m 48s
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 1m 58s
 
 > Task :prepareGhostlockExtractJniLibs
 > Task :app:mergeDebugJniLibFolders
@@ -481,7 +485,7 @@ w: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel
 > Task :app:packageDebug
 > Task :app:assembleDebug
 > Task :app:createDebugApkListingFileRedirect
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797389300516.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797391394878.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/build/reports/problems/problems-report.html
 
@@ -491,22 +495,22 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 5s
-50 actionable tasks: 41 executed, 9 from cache
+BUILD SUCCESSFUL in 2m 13s
+50 actionable tasks: 40 executed, 10 from cache
 Configuration cache entry stored.
 + find build -name '*.apk' -ls
-  9048598  41656 -rw-r--r--   1 runner   runner   42653439 Dec 16 02:50 build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(19)-arm64-v8a-debug.apk
+  9034331  41656 -rw-r--r--   1 runner   runner   42655731 Dec 16 03:25 build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(21)-arm64-v8a-debug.apk
 + mkdir -p apk
 + BT=/usr/local/lib/android/sdk/build-tools/37.0.0
 + base64 -d signing/release_key.b64
 ++ find build -name '*.apk'
 ++ grep -v unsigned
 ++ head -1
-+ APK='build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(19)-arm64-v8a-debug.apk'
-+ echo 'APK=build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(19)-arm64-v8a-debug.apk'
-APK=build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(19)-arm64-v8a-debug.apk
-+ '[' -n 'build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(19)-arm64-v8a-debug.apk' ']'
-+ /usr/local/lib/android/sdk/build-tools/37.0.0/zipalign -f 4 'build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(19)-arm64-v8a-debug.apk' apk/aligned.apk
++ APK='build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(21)-arm64-v8a-debug.apk'
++ echo 'APK=build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(21)-arm64-v8a-debug.apk'
+APK=build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(21)-arm64-v8a-debug.apk
++ '[' -n 'build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(21)-arm64-v8a-debug.apk' ']'
++ /usr/local/lib/android/sdk/build-tools/37.0.0/zipalign -f 4 'build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(21)-arm64-v8a-debug.apk' apk/aligned.apk
 + /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner sign --ks /tmp/multikernel.jks --ks-pass pass:multikernel2026 --key-pass pass:multikernel2026 --v1-signing-enabled true --v2-signing-enabled true --out apk/多机型一键临时Root.apk apk/aligned.apk
 + /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner verify --verbose apk/多机型一键临时Root.apk
 Verifies
@@ -521,5 +525,5 @@ Number of signers: 1
 + rm -f apk/aligned.apk
 + ls -lh apk/
 total 42M
--rw-r--r-- 1 runner runner  41M Dec 16 02:50 多机型一键临时Root.apk
--rw-r--r-- 1 runner runner 334K Dec 16 02:50 多机型一键临时Root.apk.idsig
+-rw-r--r-- 1 runner runner  41M Dec 16 03:25 多机型一键临时Root.apk
+-rw-r--r-- 1 runner runner 334K Dec 16 03:25 多机型一键临时Root.apk.idsig
