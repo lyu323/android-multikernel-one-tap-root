@@ -324,6 +324,7 @@ private fun MainScreen(
                         homeActions = homeActions,
                         reportActions = reportActions,
                     )
+                    MainTab.Tools -> ToolsTabScreen()
                     MainTab.Settings -> SettingsTabScreen(
                         state = session,
                         homeActions = homeActions,

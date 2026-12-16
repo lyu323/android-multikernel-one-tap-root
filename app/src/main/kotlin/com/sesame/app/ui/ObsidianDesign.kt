@@ -36,12 +36,14 @@ import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.Smartphone
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.runtime.Composable
@@ -84,7 +86,7 @@ import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.theme.Colors
 import top.yukonga.miuix.kmp.theme.darkColorScheme
 
-internal enum class MainTab { Home, Logs, Settings }
+internal enum class MainTab { Home, Logs, Tools, Settings }
 
 internal object ObsidianSpace {
     val ScreenH = 18.dp
@@ -804,6 +806,13 @@ internal fun RootBottomNavBar(
                 icon = if (selectedTab == MainTab.Logs) Icons.Rounded.Description else Icons.Outlined.Description,
                 selected = selectedTab == MainTab.Logs,
                 onClick = { onSelectTab(MainTab.Logs) },
+                modifier = Modifier.weight(1f),
+            )
+            NavTabItem(
+                label = stringResource(R.string.tab_tools),
+                icon = if (selectedTab == MainTab.Tools) Icons.Rounded.Extension else Icons.Outlined.Extension,
+                selected = selectedTab == MainTab.Tools,
+                onClick = { onSelectTab(MainTab.Tools) },
                 modifier = Modifier.weight(1f),
             )
             NavTabItem(

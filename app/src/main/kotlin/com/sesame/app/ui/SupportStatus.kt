@@ -2,7 +2,6 @@ package com.sesame.app.ui
 
 import android.os.Build
 import com.sesame.app.data.DirtyfragStandalone
-import com.sesame.app.data.isDirtyfragPatchBlocked
 import com.sesame.app.data.SharkExploits
 import com.sesame.app.domain.model.ShizukuStatus
 import com.sesame.app.data.profile.Timer98260
@@ -149,9 +148,8 @@ internal fun supportStatusOf(
         if (fixedFloor != null) {
             return SupportStatus.KernelVersionUnsupported(kernelRelease, fixedFloor)
         }
-        if (family == ExploitFamily.DIRTYFRAG && isDirtyfragPatchBlocked(securityPatch)) {
-            return SupportStatus.SecurityPatchUnsupported(securityPatch.orEmpty())
-        }
+        // 安全补丁日期不再硬阻断：按内核分支的 fixedKernelFloorFor 才是权威判据。
+        // vivo / iQOO 等厂商在 2026-08 补丁上仍可能是未修的 5.10.246-gki 内核。
     }
     return when {
         importedUnusable -> SupportStatus.SelectionUnusable

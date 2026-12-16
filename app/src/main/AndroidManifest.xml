@@ -24,6 +24,13 @@
         <!-- Known-but-unusable probe target: its bundled ksud has no
              late-load, so it is listed for the picker's truthful row. -->
         <package android:name="com.sukisu.ultra" />
+        <package android:name="me.yuki.fina" />
+        <package android:name="com.sukisu.nova" />
+        <package android:name="io.github.bakasu.manager" />
+        <package android:name="com.rifsxd.ksunext.manager" />
+        <package android:name="me.weishu.kernelsu.next" />
+        <package android:name="me.bmax.apatch" />
+        <package android:name="roro.stellar.manager" />
         <!-- The Magisk family, detected by the handoff resolver; also keeps
              detection working if QUERY_ALL_PACKAGES is ever removed. -->
         <package android:name="com.topjohnwu.magisk" />

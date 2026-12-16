@@ -111,13 +111,24 @@ object ManagerScanner {
         "com.resukisu.resukisu",
         "org.bakasu.bakasu",
         "com.kowx712.supermanager",
+        // 2026-12 新增：更多自带 libksud.so 的管理器分支
+        "me.yuki.fina",
+        "com.sukisu.ultra",
+        "com.sukisu.nova",
+        "io.github.bakasu.manager",
+        "com.rifsxd.ksunext.manager",
+        "me.weishu.kernelsu.next",
+        "com.topjohnwu.magisk",
+        "io.github.vvb2060.magisk",
+        "me.bmax.apatch",
+        "com.github.kr328.riru",
     )
 
     /**
      * Known managers that are not built-in: probed and `<queries>`-declared so
      * an installed one is visible as a row ("installed; no late-load").
      */
-    val EXTRA = listOf("com.sukisu.ultra")
+    val EXTRA = listOf("com.sukisu.ultra", "roro.stellar.manager", "com.lyu323.temproot")
 
     /** Every package probed directly; `<queries>` must cover this + Magisk. */
     val PROBE_PACKAGES = BUILTIN + EXTRA
@@ -167,11 +178,11 @@ object ManagerScanner {
 
         val verdict: String
             get() = when {
-                path == null -> "installed; no late-load-capable ksud in its libs"
+                path == null -> "已安装，但其库中无可用 ksud"
                 suitable && kmis.isNotEmpty() ->
-                    "static late-load candidate, ${kmis.size} KMI asset(s)"
-                suitable -> "static late-load candidate, no KMI assets"
-                else -> "not suitable"
+                    "可用候选，含 ${kmis.size} 个 KMI 资产"
+                suitable -> "可用候选，无 KMI 资产"
+                else -> "不适用"
             }
 
         /** Label shown in the picker. */
@@ -211,16 +222,16 @@ object ManagerScanner {
 
         /** One line for the log, `scan_test` and the run log. */
         fun summary(): String = buildString {
-            append("app-list permission=")
+            append("应用列表权限=")
             append(
                 when {
-                    !permissionDefined -> "undefined"
-                    permissionGranted -> "granted"
-                    else -> "defined(${permissionPackage ?: "?"}) not granted"
+                    !permissionDefined -> "系统未定义"
+                    permissionGranted -> "已授予"
+                    else -> "已定义(${permissionPackage ?: "?"}) 未授予"
                 },
             )
-            append(" enumeration=").append(enumerationCount)
-            append(" canary=").append(canaryCount)
+            append(" 枚举数量=").append(enumerationCount)
+            append(" 探针=").append(canaryCount)
         }
     }
 

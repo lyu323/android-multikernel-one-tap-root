@@ -2004,7 +2004,7 @@ class GhostlockViewModel(
      */
     fun onAppListPermissionResult(granted: Boolean, canAskAgain: Boolean) {
         if (granted) {
-            appendLog("permission: app-list granted; the whole-device scan is enabled")
+            appendLog("权限：已获得应用列表权限，启用全机扫描")
             viewModelScope.launch { runCatching { refreshSnapshot() } }
             val retry = pendingRunRetry
             pendingRunRetry = null
@@ -2012,9 +2012,11 @@ class GhostlockViewModel(
             return
         }
         appendLog(
-            "permission: app-list denied" +
-                if (canAskAgain) "" else " (the system will not show the dialog again)",
+            if (canAskAgain) "权限：应用列表权限被拒绝，可再次申请"
+            else "权限：应用列表权限被永久拒绝（系统不再弹窗）",
         )
+        appendLog("提示：这不影响 DirtyFrag LKM 路线 —— 已知管理器通过 <queries> 直接探测，无需全机列表")
+        appendLog("提示：可在「设置 → 应用管理 → 本应用 → 权限」中手动开启「获取已安装应用列表」")
         val asks = appListPrefs().getInt(APP_LIST_ASKS_KEY, 0)
         pendingRunRetry = null
         if (!canAskAgain && asks >= 2) {

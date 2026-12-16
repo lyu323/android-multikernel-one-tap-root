@@ -1741,9 +1741,8 @@ class AndroidGhostlockRepository(context: Context) : GhostlockRepository {
                     effectiveOrder,
                     ghostlock = { null },
                     dirtyfrag = dirtyfrag@ {
-                        if (isDirtyfragPatchBlocked(Build.VERSION.SECURITY_PATCH)) {
-                            return@dirtyfrag "security patch ${Build.VERSION.SECURITY_PATCH} is August 2026 or newer"
-                        }
+                        // 日期只提示不拦截；是否含缓解由内核分支与 ROM 预检决定。
+                        onLog("<k> 提示：安全补丁 ${Build.VERSION.SECURITY_PATCH}；是否含缓解以 ROM 预检与内核分支为准")
                         val rom = DirtyfragPlan.preflight(
                             appContext,
                             File("/system/lib64/libc++.so"),

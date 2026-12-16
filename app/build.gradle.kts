@@ -96,6 +96,9 @@ android {
     sourceSets {
         named("main") {
             kotlin.directories.add(buildInfoSrc.get().asFile.absolutePath)
+            // 把仓库根 extra/ 下的内核配置、KMI 模块、符号表与 UHID 配置
+            // 原样打进 APK assets，供「工具库」页离线浏览。
+            assets.srcDirs("../extra")
         }
     }
     val properties = Properties()

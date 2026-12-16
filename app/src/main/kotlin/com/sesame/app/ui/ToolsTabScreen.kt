@@ -1,0 +1,231 @@
+package com.sesame.app.ui
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.sesame.app.R
+
+/** 收录的上游提权项目（仓库、漏洞链、中文说明）。 */
+private data class ToolProject(
+    val name: String,
+    val repo: String,
+    val chain: String,
+    val note: String,
+)
+
+private val PROJECTS = listOf(
+    ToolProject("DirtyFragX", "dugongzi/DirtyFragX", "CVE-2026-43284", "页缓存链，中文界面，内置 8 档 KMI 内核模块"),
+    ToolProject("DirtyFrag", "mitschud/DirtyFrag", "CVE-2026-43284", "上游原版，三星向，GPL-2.0-only"),
+    ToolProject("DFRoot", "diabl0w/DFRoot", "CVE-2026-43284", "原始利用链与 PoC"),
+    ToolProject("Root My Android", "NettixDev-ctrl/RootMyAndroid", "三链合一", "本应用主体：GhostLock + Shark-en + DirtyFrag LKM"),
+    ToolProject("Sesame / GhostLock", "Haoyu-UT/sesame-root", "CVE-2026-43499", "77 份精确内核配置，现场 profile 生成器"),
+    ToolProject("Shark-en", "Yunnijian/Shark-Releases", "98260 / 99491", "42 个预编译 runner，覆盖 6.1–6.18"),
+    ToolProject("LSPrivilege", "LSPosed/LSPrivilege", "43499 / 98260", "84 个内核构建 profile，可现场生成"),
+    ToolProject("Oplus-Multi-Root", "touchscale/Oplus-Multi-Root", "98260 / 99491", "OPPO / 一加 / 真我多机型，按完整 uname -r 匹配"),
+    ToolProject("WysseTemp", "chipupelasmolokom9-ops/honor-temp-root", "CVE-2026-98260", "荣耀 Pad 10 / 5.15.194 实测"),
+    ToolProject("arrows-root-m08", "ryuya0124/arrows-root-m08", "定时器链", "FCNT arrows Alpha M08 / 6.1.157"),
+    ToolProject("月虹提权助手", "qq2070006042-create/yuehong-privilege-assistant", "多方法启动器", "57 个机型专用载荷 + 8 个 KMI 模块"),
+    ToolProject("uhidroot", "aapplle/uhidroot", "CVE-2026-99491", "Wacom HID UAF，24 个 profile"),
+    ToolProject("TimerRoot", "MVN123123123123123/TimerRoot", "CVE-2026-98260", "ADB 无线调试 / Shizuku 双入口"),
+    ToolProject("DirtyInit", "combeng6th/DirtyInit", "无特权 XFRM", "IpSecManager 原生实现参考"),
+    ToolProject("V2301A 专属链", "mcxiaochenn/iqooNeo8-V2301A-DirtyFrag", "CVE-2026-43284", "5.10.246-gki 的 iQOO Neo8 实测"),
+    ToolProject("4.14 厂商内核", "MengWanYu/4.14-GhostLock-Root", "内核内存原语", "vivo Y7s / 4.14.186 真 root"),
+    ToolProject("Arch-Magic", "gauchitodev/Arch-Magic", "临时 root 起步", "红魔 10 Pro 锁 BL 路径"),
+    ToolProject("PicoBox", "Dounx/pico-box", "99491", "PICO Space Pro 头显"),
+    ToolProject("awesome-temporary-root", "fynks/awesome-temporary-root", "总索引", "按品牌分页的适配与实测证据表"),
+    ToolProject("diting-temp-root", "KrisTHL181/diting-temp-root", "符号表", "5.10.246-diting 内核符号"),
+    ToolProject("JANUS-K90", "mingzun09/k90-cve-2026-99491", "CVE-2026-99491", "REDMI K90 系"),
+    ToolProject("RootMyS24", "NanoTurtle1145/root-my-s24", "CVE-2026-98260", "三星 S24 系，Knox 不熔断"),
+    ToolProject("DirtyFalg-vr", "DONGDERS/DirtyFalg-vr", "vivo 加固分支", "8 个 LKM 覆盖 5.10–6.18"),
+    ToolProject("RootMyVivo", "Yukaneko520/RootMyZ9Turbo", "98260", "vivo / iQOO 重启自动恢复"),
+    ToolProject("LSPromise", "lsposed/lspromise", "CVE-2026-49881", "Android 17 链，Pixel 10 验证"),
+    ToolProject("GhostKey", "Again1996-bit/CVE-2026-98260-GhostKey", "CVE-2026-98260", "带 FailureDiagnoser 专项诊断"),
+    ToolProject("KSuRoot", "nmsglmg/temproot-tools-backup", "43499", "机型专用载荷社区备份包"),
+    ToolProject("XRING-KSU", "玄戒 O1 系列", "CVE-2026-99491", "小米平板 7S Pro / 15S Pro"),
+    ToolProject("GTPro-TempRoot", "uhid 链", "CVE-2026-99491", "荣耀 GT Pro / /dev/uhid"),
+    ToolProject("WysseTemp / Honor Pad", "WysseTemp", "98260", "MagicOS 10 / Android 16"),
+    ToolProject("Oplus 多机型", "touchscale/Oplus-Multi-Root", "99491", "Find N5 / Ace 6 / 6.6.118 专用"),
+)
+
+private val ASSET_GROUPS = listOf(
+    "kernel_profiles" to "内核配置（.conf）",
+    "kernel_modules" to "KMI 内核模块（.ko）",
+    "symbol_tables" to "内核符号表（.txt）",
+    "uhid_profiles" to "UHID / 定时器配置（.json）",
+    "native_sources" to "上游源码资料",
+)
+
+@Composable
+internal fun ToolsTabScreen() {
+    val context = LocalContext.current
+    var query by remember { mutableStateOf("") }
+    var expanded by remember { mutableStateOf<String?>(null) }
+
+    val counts = remember {
+        ASSET_GROUPS.associate { (dir, _) ->
+            dir to (runCatching { context.assets.list(dir)?.size ?: 0 }.getOrDefault(0))
+        }
+    }
+    val total = counts.values.sum()
+    val clipboard = remember { context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(ObsidianColors.Bg)
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Text("工具库", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = ObsidianColors.TextWhite)
+        Text(
+            "把 29 个上游提权项目的内核配置、KMI 模块与符号表全部内置进本 APK，离线可查。",
+            fontSize = 13.sp, color = ObsidianColors.TextMuted,
+        )
+
+        // 统计卡片
+        Card {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                StatItem("内置资产", "$total 项")
+                StatItem("收录项目", "${PROJECTS.size} 个")
+                StatItem("内核分支", "5.4 – 6.18")
+            }
+            Spacer(Modifier.height(10.dp))
+            ASSET_GROUPS.forEach { (dir, label) ->
+                Row(
+                    Modifier.fillMaxWidth().padding(vertical = 3.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(label, fontSize = 13.sp, color = ObsidianColors.TextMuted)
+                    Text("${counts[dir] ?: 0}", fontSize = 13.sp, color = ObsidianColors.AccentBlue, fontWeight = FontWeight.SemiBold)
+                }
+            }
+        }
+
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            label = { Text("搜索项目名 / 仓库 / 漏洞链 / 资产文件") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedTextColor = ObsidianColors.TextWhite,
+                unfocusedTextColor = ObsidianColors.TextWhite,
+                focusedBorderColor = ObsidianColors.AccentBlue,
+                unfocusedBorderColor = ObsidianColors.Divider,
+                focusedLabelColor = ObsidianColors.AccentBlue,
+                unfocusedLabelColor = ObsidianColors.TextMuted,
+            ),
+        )
+
+        // 资产分组浏览
+        Text("内置资产", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = ObsidianColors.TextWhite)
+        ASSET_GROUPS.forEach { (dir, label) ->
+            val files = remember(dir) {
+                runCatching { context.assets.list(dir)?.sorted() ?: emptyList() }.getOrDefault(emptyList())
+            }
+            val shown = if (query.isBlank()) files.take(6)
+            else files.filter { it.contains(query, true) }.take(30)
+            Card {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("$label  ·  ${files.size} 项", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = ObsidianColors.TextWhite)
+                    TextButton(onClick = { expanded = if (expanded == dir) null else dir }) {
+                        Text(if (expanded == dir) "收起" else "展开", color = ObsidianColors.AccentBlue, fontSize = 12.sp)
+                    }
+                }
+                val list = if (expanded == dir) (if (query.isBlank()) files.take(80) else shown) else shown
+                list.forEach { f ->
+                    Text(
+                        "· ${f.take(96)}",
+                        fontSize = 11.sp,
+                        fontFamily = FontFamily.Monospace,
+                        color = ObsidianColors.TextMuted,
+                        modifier = Modifier.padding(vertical = 1.dp),
+                    )
+                }
+                if (list.isEmpty()) Text("无匹配项", fontSize = 12.sp, color = ObsidianColors.TextMuted)
+            }
+        }
+
+        // 项目清单
+        Text("收录的提权项目", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = ObsidianColors.TextWhite)
+        val projects = PROJECTS.filter {
+            query.isBlank() || listOf(it.name, it.repo, it.chain, it.note).any { s -> s.contains(query, true) }
+        }
+        projects.forEach { p ->
+            Card {
+                Text(p.name, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = ObsidianColors.TextWhite)
+                Spacer(Modifier.height(3.dp))
+                Text(p.repo, fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = ObsidianColors.AccentBlue)
+                Spacer(Modifier.height(4.dp))
+                Text(p.note, fontSize = 12.sp, color = ObsidianColors.TextMuted)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Text(p.chain, fontSize = 11.sp, color = ObsidianColors.AccentGreen)
+                    TextButton(onClick = {
+                        clipboard.setPrimaryClip(ClipData.newPlainText("repo", p.repo))
+                        Toast.makeText(context, "已复制：" + p.repo, Toast.LENGTH_SHORT).show()
+                    }) { Text("复制仓库", fontSize = 12.sp, color = ObsidianColors.AccentBlue) }
+                }
+            }
+        }
+        if (projects.isEmpty()) Text("无匹配项目", fontSize = 12.sp, color = ObsidianColors.TextMuted)
+        Spacer(Modifier.height(20.dp))
+    }
+}
+
+@Composable
+private fun Card(content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(ObsidianColors.Card)
+            .padding(14.dp),
+        content = content,
+    )
+}
+
+@Composable
+private fun StatItem(label: String, value: String) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(value, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = ObsidianColors.AccentBlue)
+        Text(label, fontSize = 11.sp, color = ObsidianColors.TextMuted)
+    }
+}
