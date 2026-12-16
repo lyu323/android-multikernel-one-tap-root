@@ -9,6 +9,7 @@ Calculating task graph as no cached configuration is available for tasks: :app:a
 > Configure project :app
 WARNING: The option setting 'android.r8.gradual.support=true' is experimental.
 The current default is 'false'.
+w: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/build.gradle.kts:101:20: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
 WARNING: We recommend using a newer Android Gradle plugin to use compile SDK version 37.2
 
 This Android Gradle plugin (9.1.0) was tested up to compile SDK version 36.1.
@@ -26,26 +27,23 @@ To suppress this warning, add/update
     android.suppressUnsupportedCompileSdk=37.2
 to this project's gradle.properties.
 
-> Task :profile-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:generateDebugAssets UP-TO-DATE
+> Task :profile-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :profile-core:processResources NO-SOURCE
 > Task :app:generateBuildInfo
 > Task :app:preBuild
 > Task :app:preDebugBuild
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :profile-core:compileKotlin FROM-CACHE
-> Task :profile-core:compileJava NO-SOURCE
-> Task :profile-core:classes UP-TO-DATE
 
 > Task :buildDirtyfragProbe
 Using NDK compiler: /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang -O2 -shared -fPIC -Wall -Wextra -Icore core/probe/dfprobe.c -o ../build/native/libdfprobe.so
 
+> Task :profile-core:compileKotlin FROM-CACHE
+> Task :profile-core:compileJava NO-SOURCE
+> Task :profile-core:classes UP-TO-DATE
 > Task :app:generateDebugBuildConfig
-> Task :app:generateDebugResources FROM-CACHE
-> Task :profile-core:jar
-> Task :app:packageDebugResources FROM-CACHE
-> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :app:generateDebugResources
 
 > Task :app:compileDebugAidl FROM-CACHE
 WARNING: We recommend using a newer Android Gradle plugin to use compile SDK version 37.2
@@ -65,147 +63,192 @@ To suppress this warning, add/update
     android.suppressUnsupportedCompileSdk=37.2
 to this project's gradle.properties.
 
-> Task :app:processDebugNavigationResources FROM-CACHE
-> Task :app:mergeDebugAssets
-> Task :app:compressDebugAssets FROM-CACHE
+> Task :profile-core:jar
+> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :app:packageDebugResources
 > Task :app:desugarDebugFileDependencies FROM-CACHE
+> Task :app:processDebugNavigationResources
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:mapDebugSourceSetPaths
+> Task :app:compileDebugNavigationResources FROM-CACHE
 
 > Task :buildGhostlockExtract
 [1m[92m    Updating[0m crates.io index
 [1m[92m    Updating[0m git repository `https://github.com/YuKongA/payload_extract_rs`
+[1m[92m Downloading[0m crates ...
+[1m[92m  Downloaded[0m alloc-stdlib v0.2.4
+[1m[92m  Downloaded[0m alloc-no-stdlib v2.0.4
+[1m[92m  Downloaded[0m tempfile v3.27.0
+[1m[92m  Downloaded[0m terminal_size v0.4.4
+[1m[92m  Downloaded[0m bitflags v2.13.2
+[1m[92m  Downloaded[0m adler2 v2.0.1
+[1m[92m  Downloaded[0m clap v4.6.7
+[1m[92m  Downloaded[0m crossbeam-deque v0.8.8
+[1m[92m  Downloaded[0m thiserror-impl v2.0.20
+[1m[92m  Downloaded[0m console v0.16.6
+[1m[92m  Downloaded[0m typenum v1.20.1
+[1m[92m  Downloaded[0m syn v2.0.119
+[1m[92m  Downloaded[0m lzma-sys v0.1.20
+[1m[92m  Downloaded[0m unicode-width v0.2.2
+[1m[92m  Downloaded[0m zstd-safe v7.3.0
+[1m[92m  Downloaded[0m aho-corasick v1.1.5
+[1m[92m  Downloaded[0m anstyle-query v1.1.5
+[1m[92m  Downloaded[0m brotli v8.0.4
+[1m[92m  Downloaded[0m crossbeam-epoch v0.9.21
+[1m[92m  Downloaded[0m syn v3.0.6
+[1m[92m  Downloaded[0m thiserror v2.0.20
+[1m[92m  Downloaded[0m utf8parse v0.2.2
+[1m[92m  Downloaded[0m xz2 v0.1.7
+[1m[92m  Downloaded[0m colorchoice v1.0.5
+[1m[92m  Downloaded[0m zip v8.6.0
+[1m[92m  Downloaded[0m twox-hash v2.1.4
+[1m[92m  Downloaded[0m typed-path v0.12.3
+[1m[92m  Downloaded[0m wyz v0.5.1
+[1m[92m  Downloaded[0m zmij v1.0.23
+[1m[92m  Downloaded[0m log v0.4.34
+[1m[92m  Downloaded[0m sha2 v0.11.0
+[1m[92m  Downloaded[0m zstd-sys v2.1.0+zstd.1.5.7
+[1m[92m  Downloaded[0m unicode-ident v1.0.25
+[1m[92m  Downloaded[0m unit-prefix v0.5.2
+[1m[92m  Downloaded[0m yaxpeax-arch v0.3.2
+[1m[92m  Downloaded[0m funty v2.0.0
+[1m[92m  Downloaded[0m tap v1.0.1
+[1m[92m  Downloaded[0m clap_lex v1.1.1
+[1m[92m  Downloaded[0m serde_json v1.0.151
+[1m[92m  Downloaded[0m strsim v0.11.1
+[1m[92m  Downloaded[0m autocfg v1.5.1
+[1m[92m  Downloaded[0m prost-build v0.14.4
+[1m[92m  Downloaded[0m zstd v0.13.3
+[1m[92m  Downloaded[0m zlib-rs v0.6.8
+[1m[92m  Downloaded[0m anstream v1.0.0
+[1m[92m  Downloaded[0m crypto-common v0.2.2
+[1m[92m  Downloaded[0m yaxpeax-arm v0.5.0
+[1m[92m  Downloaded[0m clap_derive v4.6.7
+[1m[92m  Downloaded[0m pkg-config v0.3.34
+[1m[92m  Downloaded[0m errno v0.3.14
+[1m[92m  Downloaded[0m heck v0.5.0
+[1m[92m  Downloaded[0m itoa v1.0.18
+[1m[92m  Downloaded[0m fixedbitset v0.5.7
+[1m[92m  Downloaded[0m protoc-bin-vendored v3.2.0
+[1m[92m  Downloaded[0m anstyle v1.0.14
+[1m[92m  Downloaded[0m block-buffer v0.12.1
+[1m[92m  Downloaded[0m quote v1.0.47
+[1m[92m  Downloaded[0m shlex v2.0.1
+[1m[92m  Downloaded[0m libbz2-rs-sys v0.2.5
+[1m[92m  Downloaded[0m cfg-if v1.0.5
+[1m[92m  Downloaded[0m multimap v0.10.1
+[1m[92m  Downloaded[0m fastrand v2.5.0
+[1m[92m  Downloaded[0m is_terminal_polyfill v1.70.2
+[1m[92m  Downloaded[0m cpufeatures v0.3.1
+[1m[92m  Downloaded[0m simd-adler32 v0.3.10
+[1m[92m  Downloaded[0m anyhow v1.0.104
+[1m[92m  Downloaded[0m either v1.18.0
+[1m[92m  Downloaded[0m equivalent v1.0.2
+[1m[92m  Downloaded[0m digest v0.11.3
+[1m[92m  Downloaded[0m bzip2 v0.6.1
+[1m[92m  Downloaded[0m find-msvc-tools v0.1.12
+[1m[92m  Downloaded[0m prost v0.14.4
+[1m[92m  Downloaded[0m hex v0.4.3
+[1m[92m  Downloaded[0m foldhash v0.1.5
+[1m[92m  Downloaded[0m prost-derive v0.14.4
+[1m[92m  Downloaded[0m radium v0.7.0
+[1m[92m  Downloaded[0m bsdiff-android v0.0.2
+[1m[92m  Downloaded[0m indicatif v0.18.6
+[1m[92m  Downloaded[0m miniz_oxide v0.9.1
+[1m[92m  Downloaded[0m lz4_flex v0.14.0
+[1m[92m  Downloaded[0m memmap2 v0.9.11
+[1m[92m  Downloaded[0m once_cell v1.21.4
+[1m[92m  Downloaded[0m serde_derive v1.0.229
+[1m[92m  Downloaded[0m anstyle-parse v1.0.0
+[1m[92m  Downloaded[0m crc32fast v1.5.2
+[1m[92m  Downloaded[0m num-traits v0.2.19
+[1m[92m  Downloaded[0m prettyplease v0.2.37
+[1m[92m  Downloaded[0m crossbeam-utils v0.8.23
+[1m[92m  Downloaded[0m hybrid-array v0.4.15
+[1m[92m  Downloaded[0m jobserver v0.1.35
+[1m[92m  Downloaded[0m proc-macro2 v1.0.107
+[1m[92m  Downloaded[0m serde_core v1.0.229
+[1m[92m  Downloaded[0m bytes v1.12.1
+[1m[92m  Downloaded[0m flate2 v1.1.10
+[1m[92m  Downloaded[0m prost-types v0.14.4
+[1m[92m  Downloaded[0m memchr v2.8.3
+[1m[92m  Downloaded[0m serde v1.0.229
+[1m[92m  Downloaded[0m rayon-core v1.13.0
+[1m[92m  Downloaded[0m indexmap v2.14.2
+[1m[92m  Downloaded[0m cc v1.4.6
+[1m[92m  Downloaded[0m regex v1.13.1
+[1m[92m  Downloaded[0m itertools v0.14.0
+[1m[92m  Downloaded[0m hashbrown v0.15.5
+[1m[92m  Downloaded[0m hashbrown v0.17.1
+[1m[92m  Downloaded[0m portable-atomic v1.15.0
+[1m[92m  Downloaded[0m rayon v1.12.0
+[1m[92m  Downloaded[0m clap_builder v4.6.7
+[1m[92m  Downloaded[0m bitvec v1.1.1
+[1m[92m  Downloaded[0m brotli-decompressor v5.0.3
+[1m[92m  Downloaded[0m regex-syntax v0.8.11
+[1m[92m  Downloaded[0m rustix v1.1.5
+[1m[92m  Downloaded[0m regex-automata v0.4.18
+[1m[92m  Downloaded[0m bzip2-sys v0.1.13+1.0.8
+[1m[92m  Downloaded[0m petgraph v0.8.3
+[1m[92m  Downloaded[0m libc v0.2.189
+[1m[92m  Downloaded[0m protoc-bin-vendored-macos-aarch_64 v3.2.0
+[1m[92m  Downloaded[0m protoc-bin-vendored-macos-x86_64 v3.2.0
+[1m[92m  Downloaded[0m protoc-bin-vendored-linux-aarch_64 v3.2.0
+[1m[92m  Downloaded[0m linux-raw-sys v0.12.1
+[1m[92m  Downloaded[0m protoc-bin-vendored-win32 v3.2.0
+[1m[92m  Downloaded[0m protoc-bin-vendored-linux-ppcle_64 v3.2.0
+[1m[92m  Downloaded[0m protoc-bin-vendored-linux-s390_64 v3.2.0
+[1m[92m  Downloaded[0m protoc-bin-vendored-linux-x86_32 v3.2.0
+[1m[92m  Downloaded[0m protoc-bin-vendored-linux-x86_64 v3.2.0
+[1m[92m   Compiling[0m libc v0.2.189
+[1m[92m   Compiling[0m proc-macro2 v1.0.107
+[1m[92m   Compiling[0m quote v1.0.47
+[1m[92m   Compiling[0m unicode-ident v1.0.25
+[1m[92m   Compiling[0m shlex v2.0.1
+[1m[92m   Compiling[0m anyhow v1.0.104
+[1m[92m   Compiling[0m find-msvc-tools v0.1.12
+[1m[92m   Compiling[0m pkg-config v0.3.34
+[1m[92m   Compiling[0m either v1.18.0
+[1m[92m   Compiling[0m syn v3.0.6
+[1m[92m   Compiling[0m jobserver v0.1.35
+[1m[92m   Compiling[0m syn v2.0.119
+[1m[92m   Compiling[0m cc v1.4.6
+[1m[92m   Compiling[0m itertools v0.14.0
 
-> Task :app:mapDebugSourceSetPaths
-> Task :app:compileDebugNavigationResources FROM-CACHE
 > Task :app:checkDebugAarMetadata
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug FROM-CACHE
-> Task :app:mergeDebugResources FROM-CACHE
-> Task :app:parseDebugLocalResources FROM-CACHE
-> Task :app:generateDebugRFile FROM-CACHE
-> Task :app:checkDebugDuplicateClasses
+> Task :app:parseDebugLocalResources
+> Task :app:generateDebugRFile
 > Task :app:processDebugMainManifest
-> Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
-> Task :app:mergeExtDexDebug FROM-CACHE
-> Task :app:processDebugResources
 
 > Task :buildGhostlockExtract
-[1m[92m Downloading[0m crates ...
-[1m[92m  Downloaded[0m thiserror-impl v2.0.20
-[1m[92m  Downloaded[0m cfg-if v1.0.5
-[1m[92m  Downloaded[0m adler2 v2.0.1
-[1m[92m  Downloaded[0m alloc-no-stdlib v2.0.4
-[1m[92m  Downloaded[0m block-buffer v0.12.1
-[1m[92m  Downloaded[0m thiserror v2.0.20
-[1m[92m  Downloaded[0m terminal_size v0.4.4
-[1m[92m  Downloaded[0m anstyle-query v1.1.5
-[1m[92m  Downloaded[0m bsdiff-android v0.0.2
-[1m[92m  Downloaded[0m colorchoice v1.0.5
-[1m[92m  Downloaded[0m unicode-ident v1.0.25
-[1m[92m  Downloaded[0m alloc-stdlib v0.2.4
-[1m[92m  Downloaded[0m crypto-common v0.2.2
-[1m[92m  Downloaded[0m anstream v1.0.0
-[1m[92m  Downloaded[0m anstyle v1.0.14
-[1m[92m  Downloaded[0m anstyle-parse v1.0.0
-[1m[92m  Downloaded[0m autocfg v1.5.1
-[1m[92m  Downloaded[0m cpufeatures v0.3.1
-[1m[92m  Downloaded[0m clap_derive v4.6.7
-[1m[92m  Downloaded[0m fastrand v2.5.0
-[1m[92m  Downloaded[0m itoa v1.0.18
-[1m[92m  Downloaded[0m tap v1.0.1
-[1m[92m  Downloaded[0m utf8parse v0.2.2
-[1m[92m  Downloaded[0m wyz v0.5.1
-[1m[92m  Downloaded[0m zmij v1.0.23
-[1m[92m  Downloaded[0m zstd-safe v7.3.0
-[1m[92m  Downloaded[0m anyhow v1.0.104
-[1m[92m  Downloaded[0m bitflags v2.13.2
-[1m[92m  Downloaded[0m bytes v1.12.1
-[1m[92m  Downloaded[0m bzip2 v0.6.1
-[1m[92m  Downloaded[0m clap v4.6.7
-[1m[92m  Downloaded[0m either v1.18.0
-[1m[92m  Downloaded[0m rayon-core v1.13.0
-[1m[92m  Downloaded[0m errno v0.3.14
-[1m[92m  Downloaded[0m indexmap v2.14.2
-[1m[92m  Downloaded[0m log v0.4.34
-[1m[92m  Downloaded[0m once_cell v1.21.4
-[1m[92m  Downloaded[0m simd-adler32 v0.3.10
-[1m[92m  Downloaded[0m unit-prefix v0.5.2
-[1m[92m  Downloaded[0m xz2 v0.1.7
-[1m[92m  Downloaded[0m yaxpeax-arch v0.3.2
-[1m[92m  Downloaded[0m zstd v0.13.3
-[1m[92m  Downloaded[0m cc v1.4.6
-[1m[92m  Downloaded[0m clap_lex v1.1.1
-[1m[92m  Downloaded[0m console v0.16.6
-[1m[92m  Downloaded[0m crossbeam-deque v0.8.8
-[1m[92m  Downloaded[0m digest v0.11.3
-[1m[92m  Downloaded[0m equivalent v1.0.2
-[1m[92m  Downloaded[0m find-msvc-tools v0.1.12
-[1m[92m  Downloaded[0m flate2 v1.1.10
-[1m[92m  Downloaded[0m foldhash v0.1.5
-[1m[92m  Downloaded[0m funty v2.0.0
-[1m[92m  Downloaded[0m heck v0.5.0
-[1m[92m  Downloaded[0m hex v0.4.3
-[1m[92m  Downloaded[0m prost-build v0.14.4
-[1m[92m  Downloaded[0m quote v1.0.47
-[1m[92m  Downloaded[0m radium v0.7.0
-[1m[92m  Downloaded[0m serde v1.0.229
-[1m[92m  Downloaded[0m aho-corasick v1.1.5
-[1m[92m  Downloaded[0m brotli-decompressor v5.0.3
-[1m[92m  Downloaded[0m clap_builder v4.6.7
-[1m[92m  Downloaded[0m crc32fast v1.5.2
-[1m[92m  Downloaded[0m crossbeam-utils v0.8.23
-[1m[92m  Downloaded[0m fixedbitset v0.5.7
-[1m[92m  Downloaded[0m hybrid-array v0.4.15
-[1m[92m  Downloaded[0m is_terminal_polyfill v1.70.2
-[1m[92m  Downloaded[0m tempfile v3.27.0
-[1m[92m  Downloaded[0m twox-hash v2.1.4
-[1m[92m  Downloaded[0m memmap2 v0.9.11
-[1m[92m  Downloaded[0m multimap v0.10.1
-[1m[92m  Downloaded[0m prost v0.14.4
-[1m[92m  Downloaded[0m protoc-bin-vendored v3.2.0
-[1m[92m  Downloaded[0m serde_derive v1.0.229
-[1m[92m  Downloaded[0m serde_json v1.0.151
-[1m[92m  Downloaded[0m sha2 v0.11.0
-[1m[92m  Downloaded[0m strsim v0.11.1
-[1m[92m  Downloaded[0m crossbeam-epoch v0.9.21
-[1m[92m  Downloaded[0m indicatif v0.18.6
-[1m[92m  Downloaded[0m jobserver v0.1.35
-[1m[92m  Downloaded[0m lz4_flex v0.14.0
-[1m[92m  Downloaded[0m pkg-config v0.3.34
-[1m[92m  Downloaded[0m prettyplease v0.2.37
-[1m[92m  Downloaded[0m prost-derive v0.14.4
-[1m[92m  Downloaded[0m serde_core v1.0.229
-[1m[92m  Downloaded[0m bitvec v1.1.1
-[1m[92m  Downloaded[0m memchr v2.8.3
-[1m[92m  Downloaded[0m num-traits v0.2.19
-[1m[92m  Downloaded[0m proc-macro2 v1.0.107
-[1m[92m  Downloaded[0m prost-types v0.14.4
-[1m[92m  Downloaded[0m shlex v2.0.1
-[1m[92m  Downloaded[0m hashbrown v0.15.5
-[1m[92m  Downloaded[0m libbz2-rs-sys v0.2.5
-[1m[92m  Downloaded[0m miniz_oxide v0.9.1
-[1m[92m  Downloaded[0m typed-path v0.12.3
-[1m[92m  Downloaded[0m typenum v1.20.1
-[1m[92m  Downloaded[0m yaxpeax-arm v0.5.0
-[1m[92m  Downloaded[0m hashbrown v0.17.1
-[1m[92m  Downloaded[0m itertools v0.14.0
-[1m[92m  Downloaded[0m zip v8.6.0
-[1m[92m  Downloaded[0m portable-atomic v1.15.0
-[1m[92m  Downloaded[0m regex v1.13.1
-[1m[92m  Downloaded[0m zlib-rs v0.6.8
-[1m[92m  Downloaded[0m unicode-width v0.2.2
-[1m[92m  Downloaded[0m rayon v1.12.0
-[1m[92m  Downloaded[0m syn v3.0.6
-[1m[92m  Downloaded[0m syn v2.0.119
-[1m[92m  Downloaded[0m regex-syntax v0.8.11
-[1m[92m  Downloaded[0m rustix v1.1.5
-[1m[92m  Downloaded[0m bzip2-sys v0.1.13+1.0.8
-[1m[92m  Downloaded[0m brotli v8.0.4
-[1m[92m  Downloaded[0m regex-automata v0.4.18
-[1m[92m  Downloaded[0m lzma-sys v0.1.20
-[1m[92m  Downloaded[0m zstd-sys v2.1.0+zstd.1.5.7
+[1m[92m   Compiling[0m crossbeam-utils v0.8.23
+[1m[92m   Compiling[0m rustix v1.1.5
+[1m[92m   Compiling[0m crossbeam-epoch v0.9.21
+[1m[92m   Compiling[0m serde_core v1.0.229
 
-> Task :app:mergeLibDexDebug
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugResources
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeExtDexDebug FROM-CACHE
+> Task :app:processDebugResources
+> Task :app:mergeLibDexDebug FROM-CACHE
+
+> Task :buildGhostlockExtract
+[1m[92m   Compiling[0m zstd-sys v2.1.0+zstd.1.5.7
+[1m[92m   Compiling[0m memchr v2.8.3
+[1m[92m   Compiling[0m typenum v1.20.1
+[1m[92m   Compiling[0m crossbeam-deque v0.8.8
+[1m[92m   Compiling[0m regex-syntax v0.8.11
+[1m[92m   Compiling[0m linux-raw-sys v0.12.1
+[1m[92m   Compiling[0m equivalent v1.0.2
+[1m[92m   Compiling[0m bitflags v2.13.2
+[1m[92m   Compiling[0m bytes v1.12.1
+[1m[92m   Compiling[0m foldhash v0.1.5
+[1m[92m   Compiling[0m hashbrown v0.17.1
 
 > Task :buildGhostlockCompatHelper
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi31-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -std=c++23 -fno-rtti -fno-exceptions -Icore -c core/compat/carrier_main.cpp -o ../build/native/compat/core/compat/carrier_main.o
@@ -213,121 +256,103 @@ to this project's gradle.properties.
 Using compat compiler: /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi31-clang++
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi31-clang++ ../build/native/compat/core/compat/carrier_main.o ../build/native/compat/core/compat/carrier_engine.o -static -pthread -flto -o ../build/native/ghostlock32
 
+> Task :buildGhostlockNative
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=gnu11 -c core/profile/json.c -o ../build/native/core/profile/json.o
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=gnu11 -c core/vrko/vrko_tag.c -o ../build/native/core/vrko/vrko_tag.o
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/main.cpp -o ../build/native/core/main.o
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/attack/ops.cpp -o ../build/native/core/attack/ops.o
+
 > Task :buildTimerTool
 Using timer compiler: /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang -O2 -g -Wall -Wextra -Wno-unused-parameter -static \
   -Itimer -Icore -I../build/native -o ../build/native/timer timer/timer.c timer/profile_fields.c core/profile/json.c core/vrko/vrko_tag.c -lz -pthread
 
 > Task :buildGhostlockExtract
-[1m[92m  Downloaded[0m libc v0.2.189
-[1m[92m  Downloaded[0m petgraph v0.8.3
-[1m[92m  Downloaded[0m protoc-bin-vendored-macos-aarch_64 v3.2.0
-[1m[92m  Downloaded[0m protoc-bin-vendored-macos-x86_64 v3.2.0
-[1m[92m  Downloaded[0m linux-raw-sys v0.12.1
-[1m[92m  Downloaded[0m protoc-bin-vendored-win32 v3.2.0
-[1m[92m  Downloaded[0m protoc-bin-vendored-linux-x86_64 v3.2.0
-[1m[92m  Downloaded[0m protoc-bin-vendored-linux-aarch_64 v3.2.0
-[1m[92m  Downloaded[0m protoc-bin-vendored-linux-ppcle_64 v3.2.0
-[1m[92m  Downloaded[0m protoc-bin-vendored-linux-x86_32 v3.2.0
-[1m[92m  Downloaded[0m protoc-bin-vendored-linux-s390_64 v3.2.0
-[1m[92m   Compiling[0m libc v0.2.189
-[1m[92m   Compiling[0m proc-macro2 v1.0.107
-[1m[92m   Compiling[0m quote v1.0.47
-[1m[92m   Compiling[0m unicode-ident v1.0.25
-[1m[92m   Compiling[0m find-msvc-tools v0.1.12
+[1m[92m   Compiling[0m prost-derive v0.14.4
+[1m[92m   Compiling[0m prettyplease v0.2.37
+[1m[92m   Compiling[0m heck v0.5.0
+[1m[92m   Compiling[0m indexmap v2.14.2
+[1m[92m   Compiling[0m regex-automata v0.4.18
+[1m[92m   Compiling[0m hashbrown v0.15.5
+[1m[92m   Compiling[0m prost v0.14.4
+[1m[92m   Compiling[0m hybrid-array v0.4.15
 
 > Task :app:validateSigningDebug
 
 > Task :buildGhostlockNative
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=gnu11 -c core/profile/json.c -o ../build/native/core/profile/json.o
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=gnu11 -c core/vrko/vrko_tag.c -o ../build/native/core/vrko/vrko_tag.o
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/main.cpp -o ../build/native/core/main.o
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/attack/ops.cpp -o ../build/native/core/attack/ops.o
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/profile/entry.cpp -o ../build/native/core/profile/entry.o
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/memory/address_space.cpp -o ../build/native/core/memory/address_space.o
+/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/memory/heap_context.cpp -o ../build/native/core/memory/heap_context.o
 
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
 
 > Task :buildGhostlockExtract
-[1m[92m   Compiling[0m anyhow v1.0.104
-[1m[92m   Compiling[0m shlex v2.0.1
-[1m[92m   Compiling[0m pkg-config v0.3.34
-[1m[92m   Compiling[0m jobserver v0.1.35
-[1m[92m   Compiling[0m syn v3.0.6
-[1m[92m   Compiling[0m syn v2.0.119
-[1m[92m   Compiling[0m either v1.18.0
-[1m[92m   Compiling[0m cc v1.4.6
-[1m[92m   Compiling[0m itertools v0.14.0
-[1m[92m   Compiling[0m crossbeam-utils v0.8.23
-[1m[92m   Compiling[0m serde_core v1.0.229
-[1m[92m   Compiling[0m crossbeam-epoch v0.9.21
-[1m[92m   Compiling[0m rustix v1.1.5
-[1m[92m   Compiling[0m zstd-sys v2.1.0+zstd.1.5.7
-[1m[92m   Compiling[0m equivalent v1.0.2
-[1m[92m   Compiling[0m bitflags v2.13.2
-[1m[92m   Compiling[0m bytes v1.12.1
-[1m[92m   Compiling[0m foldhash v0.1.5
-[1m[92m   Compiling[0m hashbrown v0.17.1
-[1m[92m   Compiling[0m prettyplease v0.2.37
-[1m[92m   Compiling[0m memchr v2.8.3
-[1m[92m   Compiling[0m typenum v1.20.1
-[1m[92m   Compiling[0m crossbeam-deque v0.8.8
-[1m[92m   Compiling[0m heck v0.5.0
-[1m[92m   Compiling[0m regex-syntax v0.8.11
-[1m[92m   Compiling[0m linux-raw-sys v0.12.1
-[1m[92m   Compiling[0m hybrid-array v0.4.15
-[1m[92m   Compiling[0m prost-derive v0.14.4
-[1m[92m   Compiling[0m indexmap v2.14.2
-[1m[92m   Compiling[0m hashbrown v0.15.5
-[1m[92m   Compiling[0m regex-automata v0.4.18
-[1m[92m   Compiling[0m prost v0.14.4
 [1m[92m   Compiling[0m errno v0.3.14
+[1m[92m   Compiling[0m crc32fast v1.5.2
+[1m[92m   Compiling[0m autocfg v1.5.1
 [1m[92m   Compiling[0m cfg-if v1.0.5
+[1m[92m   Compiling[0m serde v1.0.229
+[1m[92m   Compiling[0m fixedbitset v0.5.7
 [1m[92m   Compiling[0m fastrand v2.5.0
 [1m[92m   Compiling[0m rayon-core v1.13.0
-[1m[92m   Compiling[0m utf8parse v0.2.2
-[1m[92m   Compiling[0m once_cell v1.21.4
 [1m[92m   Compiling[0m alloc-no-stdlib v2.0.4
-[1m[92m   Compiling[0m autocfg v1.5.1
-[1m[92m   Compiling[0m serde v1.0.229
-[1m[92m   Compiling[0m crc32fast v1.5.2
-[1m[92m   Compiling[0m fixedbitset v0.5.7
-[1m[92m   Compiling[0m num-traits v0.2.19
-[1m[92m   Compiling[0m alloc-stdlib v0.2.4
+[1m[92m   Compiling[0m once_cell v1.21.4
+[1m[92m   Compiling[0m utf8parse v0.2.2
 [1m[92m   Compiling[0m tempfile v3.27.0
-[1m[92m   Compiling[0m petgraph v0.8.3
 [1m[92m   Compiling[0m anstyle-parse v1.0.0
+[1m[92m   Compiling[0m alloc-stdlib v0.2.4
+[1m[92m   Compiling[0m petgraph v0.8.3
+[1m[92m   Compiling[0m num-traits v0.2.19
 [1m[92m   Compiling[0m regex v1.13.1
 [1m[92m   Compiling[0m prost-types v0.14.4
 [1m[92m   Compiling[0m serde_derive v1.0.229
 [1m[92m   Compiling[0m lzma-sys v0.1.20
+[1m[92m   Compiling[0m protoc-bin-vendored-linux-ppcle_64 v3.2.0
+[1m[92m   Compiling[0m anstyle v1.0.14
+[1m[92m   Compiling[0m protoc-bin-vendored-macos-x86_64 v3.2.0
+[1m[92m   Compiling[0m colorchoice v1.0.5
+[1m[92m   Compiling[0m portable-atomic v1.15.0
+[1m[92m   Compiling[0m radium v0.7.0
+[1m[92m   Compiling[0m protoc-bin-vendored-linux-s390_64 v3.2.0
+[1m[92m   Compiling[0m log v0.4.34
+[1m[92m   Compiling[0m anstyle-query v1.1.5
 [1m[92m   Compiling[0m protoc-bin-vendored-win32 v3.2.0
 [1m[92m   Compiling[0m zstd-safe v7.3.0
 [1m[92m   Compiling[0m protoc-bin-vendored-linux-x86_32 v3.2.0
 [1m[92m   Compiling[0m multimap v0.10.1
 [1m[92m   Compiling[0m zmij v1.0.23
 [1m[92m   Compiling[0m protoc-bin-vendored-linux-x86_64 v3.2.0
-[1m[92m   Compiling[0m is_terminal_polyfill v1.70.2
 [1m[92m   Compiling[0m protoc-bin-vendored-linux-aarch_64 v3.2.0
-[1m[92m   Compiling[0m anstyle v1.0.14
+[1m[92m   Compiling[0m is_terminal_polyfill v1.70.2
 [1m[92m   Compiling[0m protoc-bin-vendored-macos-aarch_64 v3.2.0
-[1m[92m   Compiling[0m colorchoice v1.0.5
-[1m[92m   Compiling[0m protoc-bin-vendored-linux-ppcle_64 v3.2.0
-[1m[92m   Compiling[0m protoc-bin-vendored-macos-x86_64 v3.2.0
-[1m[92m   Compiling[0m portable-atomic v1.15.0
-[1m[92m   Compiling[0m anstyle-query v1.1.5
-[1m[92m   Compiling[0m protoc-bin-vendored-linux-s390_64 v3.2.0
-[1m[92m   Compiling[0m radium v0.7.0
-[1m[92m   Compiling[0m log v0.4.34
-[1m[92m   Compiling[0m prost-build v0.14.4
-[1m[92m   Compiling[0m protoc-bin-vendored v3.2.0
 [1m[92m   Compiling[0m anstream v1.0.0
+[1m[92m   Compiling[0m protoc-bin-vendored v3.2.0
+[1m[92m   Compiling[0m prost-build v0.14.4
+[1m[92m   Compiling[0m terminal_size v0.4.4
+[1m[92m   Compiling[0m brotli-decompressor v5.0.3
+[1m[92m   Compiling[0m block-buffer v0.12.1
+[1m[92m   Compiling[0m crypto-common v0.2.2
+[1m[92m   Compiling[0m strsim v0.11.1
+[1m[92m   Compiling[0m thiserror v2.0.20
+[1m[92m   Compiling[0m serde_json v1.0.151
+[1m[92m   Compiling[0m libbz2-rs-sys v0.2.5
+[1m[92m   Compiling[0m unicode-width v0.2.2
+[1m[92m   Compiling[0m clap_lex v1.1.1
+[1m[92m   Compiling[0m tap v1.0.1
+[1m[92m   Compiling[0m wyz v0.5.1
+[1m[92m   Compiling[0m clap_builder v4.6.7
+[1m[92m   Compiling[0m bzip2 v0.6.1
+[1m[92m   Compiling[0m console v0.16.6
+[1m[92m   Compiling[0m rayon v1.12.0
+[1m[92m   Compiling[0m brotli v8.0.4
+[1m[92m   Compiling[0m digest v0.11.3
+[1m[92m   Compiling[0m payload-extract v0.1.1 (https://github.com/YuKongA/payload_extract_rs?rev=5534f07298d9f366d6a71daf52cb09141ed96a8a#5534f072)
+[1m[92m   Compiling[0m clap_derive v4.6.7
 
 > Task :app:compileDebugKotlin
 
 > Task :buildGhostlockNative
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/memory/address_space.cpp -o ../build/native/core/memory/address_space.o
-/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/memory/heap_context.cpp -o ../build/native/core/memory/heap_context.o
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/race/pi_race.cpp -o ../build/native/core/race/pi_race.o
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/route/route_controller.cpp -o ../build/native/core/route/route_controller.o
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/route/route_middleware.cpp -o ../build/native/core/route/route_middleware.o
@@ -350,6 +375,65 @@ Using timer compiler: /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/ll
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/session/backend/cve_2026_43499_backend.cpp -o ../build/native/core/session/backend/cve_2026_43499_backend.o
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/session/handoff_probe.cpp -o ../build/native/core/session/handoff_probe.o
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/session/victim_process.cpp -o ../build/native/core/session/victim_process.o
+
+> Task :app:compileDebugKotlin FAILED
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:22:25 Unresolved reference 'material3'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:23:25 Unresolved reference 'material3'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:24:25 Unresolved reference 'material3'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:25:25 Unresolved reference 'material3'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:113:9 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:114:9 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:132:21 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:133:21 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:138:9 Unresolved reference 'OutlinedTextField'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:140:39 Unresolved reference 'it'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:141:23 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:144:22 Unresolved reference 'OutlinedTextFieldDefaults'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:155:9 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:168:21 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:169:21 Unresolved reference 'TextButton'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:170:25 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:175:21 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:183:37 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:188:9 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:194:17 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:196:17 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:198:17 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:200:21 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:201:21 Unresolved reference 'TextButton'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:204:26 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:208:33 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:228:9 Unresolved reference 'Text'.
+e: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt:229:9 Unresolved reference 'Text'.
+
+> Task :buildGhostlockExtract
+[1m[92m   Compiling[0m thiserror-impl v2.0.20
+[1m[92m   Compiling[0m aho-corasick v1.1.5
+[1m[92m   Compiling[0m cpufeatures v0.3.1
+[1m[92m   Compiling[0m simd-adler32 v0.3.10
+[1m[92m   Compiling[0m typed-path v0.12.3
+[1m[92m   Compiling[0m unit-prefix v0.5.2
+[1m[92m   Compiling[0m itoa v1.0.18
+[1m[92m   Compiling[0m adler2 v2.0.1
+[1m[92m   Compiling[0m funty v2.0.0
+[1m[92m   Compiling[0m bitvec v1.1.1
+[1m[92m   Compiling[0m miniz_oxide v0.9.1
+[1m[92m   Compiling[0m indicatif v0.18.6
+[1m[92m   Compiling[0m zip v8.6.0
+[1m[92m   Compiling[0m xz2 v0.1.7
+[1m[92m   Compiling[0m clap v4.6.7
+[1m[92m   Compiling[0m sha2 v0.11.0
+[1m[92m   Compiling[0m bsdiff-android v0.0.2
+[1m[92m   Compiling[0m yaxpeax-arch v0.3.2
+[1m[92m   Compiling[0m zstd v0.13.3
+[1m[92m   Compiling[0m memmap2 v0.9.11
+[1m[92m   Compiling[0m hex v0.4.3
+[1m[92m   Compiling[0m lz4_flex v0.14.0
+[1m[92m   Compiling[0m yaxpeax-arm v0.5.0
+[1m[92m   Compiling[0m flate2 v1.1.10
+[1m[92m   Compiling[0m ghostlock-extract v0.1.0 (/home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/tools/extract_rs)
+
+> Task :buildGhostlockNative
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/session/victim_context.cpp -o ../build/native/core/session/victim_context.o
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/support/native_resource.cpp -o ../build/native/core/support/native_resource.o
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion -Wno-unused-parameter -Wno-sign-compare -Wno-unused-function -Icore -I../build/native -DTARGET_CONFIG_H=\"kernel/target.h\" -std=c++23 -fno-rtti -c core/support/run_state.cpp -o ../build/native/core/support/run_state.o
@@ -359,119 +443,216 @@ Target config: kernel/target.h
 /usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android35-clang++ ../build/native/core/profile/json.o ../build/native/core/vrko/vrko_tag.o ../build/native/core/main.o ../build/native/core/attack/ops.o ../build/native/core/profile/entry.o ../build/native/core/memory/address_space.o ../build/native/core/memory/heap_context.o ../build/native/core/race/pi_race.o ../build/native/core/route/route_controller.o ../build/native/core/route/route_middleware.o ../build/native/core/race/threads.o ../build/native/core/route/tcp_zerocopy_route.o ../build/native/core/route/select_stack_route.o ../build/native/core/route/multicast_waiter_route.o ../build/native/core/route/lock_anchor.o ../build/native/core/route/sigreturn_route.o ../build/native/core/route/compat_bitmap.o ../build/native/core/route/compat_carrier.o ../build/native/core/memory/payload_builder.o ../build/native/core/session/runtime_config.o ../build/native/core/session/cpu_select.o ../build/native/core/profile/json_profile.o ../build/native/core/support/util.o ../build/native/core/session/exploit_session.o ../build/native/core/session/root_child_frontend.o ../build/native/core/session/dirtyfrag_stage.o ../build/native/core/session/backend/cve_2026_43499_backend.o ../build/native/core/session/handoff_probe.o ../build/native/core/session/victim_process.o ../build/native/core/session/victim_context.o ../build/native/core/support/native_resource.o ../build/native/core/support/run_state.o -fPIE -pie -pthread -flto -static-libstdc++ -o ../build/native/ghostlock
 
 > Task :buildGhostlockExtract
-[1m[92m   Compiling[0m terminal_size v0.4.4
-[1m[92m   Compiling[0m brotli-decompressor v5.0.3
-[1m[92m   Compiling[0m crypto-common v0.2.2
-[1m[92m   Compiling[0m block-buffer v0.12.1
-[1m[92m   Compiling[0m strsim v0.11.1
-[1m[92m   Compiling[0m libbz2-rs-sys v0.2.5
-[1m[92m   Compiling[0m unicode-width v0.2.2
-[1m[92m   Compiling[0m tap v1.0.1
-[1m[92m   Compiling[0m thiserror v2.0.20
-[1m[92m   Compiling[0m clap_lex v1.1.1
-[1m[92m   Compiling[0m serde_json v1.0.151
-[1m[92m   Compiling[0m clap_builder v4.6.7
-[1m[92m   Compiling[0m bzip2 v0.6.1
-[1m[92m   Compiling[0m wyz v0.5.1
-[1m[92m   Compiling[0m console v0.16.6
-[1m[92m   Compiling[0m rayon v1.12.0
-[1m[92m   Compiling[0m digest v0.11.3
-[1m[92m   Compiling[0m brotli v8.0.4
-[1m[92m   Compiling[0m payload-extract v0.1.1 (https://github.com/YuKongA/payload_extract_rs?rev=5534f07298d9f366d6a71daf52cb09141ed96a8a#5534f072)
-[1m[92m   Compiling[0m clap_derive v4.6.7
-[1m[92m   Compiling[0m aho-corasick v1.1.5
-[1m[92m   Compiling[0m thiserror-impl v2.0.20
-[1m[92m   Compiling[0m cpufeatures v0.3.1
-[1m[92m   Compiling[0m typed-path v0.12.3
-[1m[92m   Compiling[0m adler2 v2.0.1
-[1m[92m   Compiling[0m unit-prefix v0.5.2
-[1m[92m   Compiling[0m itoa v1.0.18
-[1m[92m   Compiling[0m simd-adler32 v0.3.10
-[1m[92m   Compiling[0m funty v2.0.0
-[1m[92m   Compiling[0m miniz_oxide v0.9.1
-[1m[92m   Compiling[0m bitvec v1.1.1
-[1m[92m   Compiling[0m zip v8.6.0
-[1m[92m   Compiling[0m indicatif v0.18.6
-
-> Task :prepareGhostlockJniLibs
-
-> Task :buildGhostlockExtract
-[1m[92m   Compiling[0m xz2 v0.1.7
-[1m[92m   Compiling[0m sha2 v0.11.0
-[1m[92m   Compiling[0m clap v4.6.7
-[1m[92m   Compiling[0m bsdiff-android v0.0.2
-[1m[92m   Compiling[0m yaxpeax-arch v0.3.2
-[1m[92m   Compiling[0m zstd v0.13.3
-[1m[92m   Compiling[0m memmap2 v0.9.11
-[1m[92m   Compiling[0m lz4_flex v0.14.0
-[1m[92m   Compiling[0m hex v0.4.3
-[1m[92m   Compiling[0m yaxpeax-arm v0.5.0
-[1m[92m   Compiling[0m flate2 v1.1.10
-[1m[92m   Compiling[0m ghostlock-extract v0.1.0 (/home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/tools/extract_rs)
-
-> Task :app:compileDebugKotlin
-w: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/data/AndroidGhostlockRepository.kt:364:87 Condition is always 'true'.
-w: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/data/ManagerScanner.kt:48:26 'fun getInstallerPackageName(p0: String): String?' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/AdvancedUI.kt:265:46 'val Icons.Rounded.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MenuBook.
-w: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/AdvancedUI.kt:544:46 'val Icons.Rounded.MergeType: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.MergeType.
-w: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/MainActivity.kt:308:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/MainActivity.kt:309:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
-
-> Task :app:processDebugJavaRes
-> Task :app:mergeDebugJavaResource
-> Task :app:compileDebugJavaWithJavac
-> Task :app:dexBuilderDebug
-> Task :app:mergeDebugGlobalSynthetics
-> Task :app:mergeProjectDexDebug
-
-> Task :buildGhostlockExtract
-[1m[92m    Finished[0m `release` profile [optimized] target(s) in 1m 38s
-
-> Task :prepareGhostlockExtractJniLibs
-> Task :app:mergeDebugJniLibFolders
-> Task :app:mergeDebugNativeLibs
-
-> Task :app:stripDebugDebugSymbols
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-[CXX5106] NDK was located by using ndk.dir property. This method is deprecated and will be removed in a future release. Please delete ndk.dir from local.properties and set android.ndkVersion to [28.2.13676358] in all native modules in the project. https://developer.android.com/r/studio-ui/ndk-dir
-
-> Task :app:packageDebug
-> Task :app:assembleDebug
-> Task :app:createDebugApkListingFileRedirect
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797382769987.json
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 1m 08s
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797384550266.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: UNRESOLVED_IMPORT
+       Kotlin compiler error
+         Unresolved reference 'material3'.
+         Location: /home/runner/work/android-multikernel-one-tap-root/android-multikernel-one-tap-root/app/src/main/kotlin/com/sesame/app/ui/ToolsTabScreen.kt line 22
+
+* Try:
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:65)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+	at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForCompletion(DefaultWorkerExecutor.java:273)
+	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$2(DefaultAsyncWorkTracker.java:132)
+	at org.gradle.internal.Factories$1.create(Factories.java:30)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$withoutLocksBlocking$0(DefaultWorkerLeaseService.java:412)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocksBlocking(DefaultWorkerLeaseService.java:407)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.blocking(DefaultWorkerLeaseService.java:257)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.blocking(DefaultWorkerLeaseService.java:239)
+	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$1(DefaultAsyncWorkTracker.java:128)
+	at org.gradle.internal.Factories$1.create(Factories.java:30)
+	at org.gradle.internal.resources.AbstractResourceLockRegistry.whileDisallowingLockChanges(AbstractResourceLockRegistry.java:51)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.whileDisallowingProjectLockChanges(DefaultWorkerLeaseService.java:262)
+	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:127)
+	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:93)
+	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForAll(DefaultAsyncWorkTracker.java:79)
+	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForCompletion(DefaultAsyncWorkTracker.java:67)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:267)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
+	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
+	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
+	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
+	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeAndStoreInCache(BuildCacheStep.java:145)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$3(BuildCacheStep.java:104)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$1(BuildCacheStep.java:104)
+	at org.gradle.internal.Try$Success.map(Try.java:170)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithCache(BuildCacheStep.java:88)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$0(BuildCacheStep.java:75)
+	at org.gradle.internal.Either$Left.fold(Either.java:116)
+	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
+	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:79)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:65)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:105)
+	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:65)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
+	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:90)
+	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
+	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
+	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+	... 30 more
+Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Unresolved reference 'material3'.
+	at org.jetbrains.kotlin.gradle.plugin.diagnostics.DefaultCompilerDiagnosticsProblemsReporter.reportCompilerMessage(CompilerDiagnosticsProblemsReporter.kt:63)
+	at org.jetbrains.kotlin.compilerRunner.btapi.ProblemsApiCompilerMessageRenderer.replayTo(ProblemsApiCompilerMessageRenderer.kt:88)
+	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.execute(BuildToolsApiCompilationWork.kt:251)
+	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)
+	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:103)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)
+	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$1(DefaultWorkerExecutor.java:169)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:191)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$600(DefaultConditionalExecutionQueue.java:112)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:168)
+	at org.gradle.internal.Factories$1.create(Factories.java:30)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:302)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:300)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:296)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:288)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:131)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:137)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:163)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:125)
+	... 2 more
+
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -479,35 +660,20 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 54s
-49 actionable tasks: 35 executed, 14 from cache
+BUILD FAILED in 1m 21s
+36 actionable tasks: 28 executed, 8 from cache
 Configuration cache entry stored.
-+ find build -name '*.apk' -ls
-  9035525  38944 -rw-r--r--   1 runner   runner   39874960 Dec 16 01:01 build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(11)-arm64-v8a-debug.apk
 + mkdir -p apk
 + BT=/usr/local/lib/android/sdk/build-tools/37.0.0
 + base64 -d signing/release_key.b64
 ++ find build -name '*.apk'
 ++ grep -v unsigned
 ++ head -1
-+ APK='build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(11)-arm64-v8a-debug.apk'
-+ echo 'APK=build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(11)-arm64-v8a-debug.apk'
-APK=build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(11)-arm64-v8a-debug.apk
-+ '[' -n 'build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(11)-arm64-v8a-debug.apk' ']'
-+ /usr/local/lib/android/sdk/build-tools/37.0.0/zipalign -f 4 'build/app/outputs/apk/debug/RootMyAndroid-v2.2.2(11)-arm64-v8a-debug.apk' apk/aligned.apk
-+ /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner sign --ks /tmp/multikernel.jks --ks-pass pass:multikernel2026 --key-pass pass:multikernel2026 --v1-signing-enabled true --v2-signing-enabled true --out apk/多机型一键临时Root.apk apk/aligned.apk
-+ /usr/local/lib/android/sdk/build-tools/37.0.0/apksigner verify --verbose apk/多机型一键临时Root.apk
-Verifies
-Verified using v1 scheme (JAR signing): false
-Verified using v2 scheme (APK Signature Scheme v2): false
-Verified using v3 scheme (APK Signature Scheme v3): true
-Verified using v3.1 scheme (APK Signature Scheme v3.1): false
-Verified using v3.2 scheme (APK Signature Scheme v3.2): false
-Verified using v4 scheme (APK Signature Scheme v4): false
-Verified for SourceStamp: false
-Number of signers: 1
-+ rm -f apk/aligned.apk
++ APK=
++ echo APK=
+APK=
++ '[' -n '' ']'
 + ls -lh apk/
 total 39M
--rw-r--r-- 1 runner runner  39M Dec 16 01:01 多机型一键临时Root.apk
--rw-r--r-- 1 runner runner 314K Dec 16 01:01 多机型一键临时Root.apk.idsig
+-rw-r--r-- 1 runner runner  39M Dec 16 01:28 多机型一键临时Root.apk
+-rw-r--r-- 1 runner runner 314K Dec 16 01:28 多机型一键临时Root.apk.idsig
