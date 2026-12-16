@@ -17,6 +17,7 @@ import com.sesame.app.R
 import com.sesame.app.RunStatusService
 import com.sesame.app.data.BundledModule
 import com.sesame.app.data.DirtyfragStandalone
+import com.sesame.app.data.RootChainPlanner
 import com.sesame.app.data.SharkExploits
 import com.sesame.app.data.RunLogStore
 import com.sesame.app.data.ManagerScanner
@@ -1375,7 +1376,27 @@ class GhostlockViewModel(
     }
 
     fun onRun() {
+        // /dev/df 是内核侧 one-shot 互斥：本次开机 hook 触发过就会留下节点，
+        // 同一次开机再跑第二次不可能成功（上游 DFRoot FAQ 明确）。
+        // 提前拦住，避免用户白点一次并让 native 又走一遍 cleanup。
+        if (java.io.File("/dev/df").exists() && !hasRootNow()) {
+            appendLog("诊断：/dev/df 已存在，本次开机的 hook 已经触发过")
+            appendLog("同一次开机第二次运行不可能成功，请重启手机后再跑一次")
+            showNotice(
+                titleRes = R.string.dev_df_reboot_title,
+                messageRes = R.string.dev_df_reboot_message,
+            )
+            return
+        }
         val status = supportStatusOf(state.value.session)
+        val verdict = RootChainPlanner.analyze(
+            kernelSnapshot?.kernelRelease ?: "",
+            android.os.Build.MANUFACTURER.orEmpty(),
+        )
+        if (verdict.vendorGkiOnly) {
+            appendLog("路线诊断：厂商自编译 vendor 内核（" + verdict.branch + "），预编译 KMI 模块可能不匹配")
+            appendLog("建议顺序：" + verdict.orderedChains.joinToString(" → "))
+        }
         if (status is SupportStatus.SecurityPatchUnsupported ||
             status is SupportStatus.KernelVersionUnsupported ||
             status is SupportStatus.SocUnsupported
@@ -1471,6 +1492,12 @@ class GhostlockViewModel(
                 result
             }
             val finalStatus = if (code == 0) RunStatus.Success else RunStatus.Failure
+            if (code == 4) {
+                appendLog("下一步：重启手机 → 首页点「生成配置」从本机 OTA/boot.img 现场生成 profile → 再试")
+                appendLog("若已装 Shizuku 并授权，可直接尝试 InfinityCore Timer（CVE-2026-98260）路线")
+            } else if (code == 3) {
+                appendLog("下一步：重启手机，开机后只点一次「一键获取临时 Root」")
+            }
             mutableState.update {
                 it.copy(
                     session = it.session.copy(
@@ -1485,6 +1512,14 @@ class GhostlockViewModel(
             endOperation()
         }
     }
+
+    /** 轻量 root 判定，只用于 /dev/df 的重启提示，不改变任何状态。 */
+    private fun hasRootNow(): Boolean = runCatching {
+        val p = ProcessBuilder("su", "-c", "id").redirectErrorStream(true).start()
+        val out = p.inputStream.bufferedReader().use { it.readText() }
+        p.waitFor()
+        out.contains("uid=0")
+    }.getOrDefault(false)
 
     /**
      * The route picker: the viable routes only, in the profile's order. The

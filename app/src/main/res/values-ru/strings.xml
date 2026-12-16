@@ -543,4 +543,6 @@
     <string name="tile_firmware">固件</string>
     <string name="tile_kernel">内核</string>
     <string name="tile_kmi">KMI</string>
+    <string name="dev_df_reboot_title">本次开机已用过，请先重启</string>
+    <string name="dev_df_reboot_message">检测到 /dev/df 已存在，说明内核 hook 在本次开机已经触发过（一次性互斥）。同一次开机再跑第二次不可能成功。请长按电源键重启手机，开机后只点一次「一键获取临时 Root」；重启后建议优先尝试 InfinityCore Timer 或 GhostLock 路线。</string>
 </resources>

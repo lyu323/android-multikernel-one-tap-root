@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import top.yukonga.miuix.kmp.basic.Text
+import com.sesame.app.data.RootChainPlanner
 
 /** 收录的上游提权项目（仓库、漏洞链、中文说明）。 */
 private data class ToolProject(
@@ -133,6 +134,36 @@ internal fun ToolsTabScreen() {
                     Text("${groups[dir]?.second?.size ?: 0}", fontSize = 13.sp, color = ObsidianColors.AccentBlue, fontWeight = FontWeight.SemiBold)
                 }
             }
+        }
+
+        // 本机路线诊断（依据 uname -r 与上游已知 issue）
+        val release = remember { System.getProperty("os.version").orEmpty() }
+        val verdict = remember { RootChainPlanner.analyze(release, android.os.Build.MANUFACTURER.orEmpty()) }
+        Card {
+            Text("本机路线诊断", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = ObsidianColors.TextWhite)
+            Spacer(Modifier.height(5.dp))
+            Text("内核：$release", fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = ObsidianColors.AccentBlue)
+            Spacer(Modifier.height(6.dp))
+            verdict.reasons.forEach { Text("· $it", fontSize = 12.sp, color = ObsidianColors.TextMuted) }
+            Spacer(Modifier.height(6.dp))
+            Text("建议顺序", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = ObsidianColors.AccentGreen)
+            verdict.orderedChains.forEachIndexed { i, c -> Text("${i + 1}. $c", fontSize = 12.sp, color = ObsidianColors.TextSecondary) }
+        }
+
+        Card {
+            Text("已知问题（上游 issue）", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = ObsidianColors.TextWhite)
+            Spacer(Modifier.height(6.dp))
+            listOf(
+                "DirtyFrag#227" to "vivo iQOO Neo6 5.10.233-gki：hook fired but module never loads，厂商自编译内核 KMI 模块不匹配",
+                "Neo8 专属链#5" to "5.10.218 / Android 14：链路卡在 insmod，64 位 vendor_modprobe 缺 module_load",
+                "DFRoot#231" to "detect_ko_target 应取最大候选；libbinderdebug.so 太小会让 CBC 补丁跨过 EOF",
+                "DirtyFrag#198" to "MTK 5.10.226：libc++: loading custom module 后内核 panic，LKM 载入阶段崩溃",
+                "DFRoot#99" to "5.10.209：触发 hook 后 init/netd SIGSEGV，与注入载荷的可执行映射相关",
+            ).forEach { (tag, note) ->
+                Text("$tag · $note", fontSize = 11.5.sp, color = ObsidianColors.TextMuted, modifier = Modifier.padding(vertical = 2.dp))
+            }
+            Spacer(Modifier.height(4.dp))
+            Text("若日志停在「libc++: loading custom module」且没有「kernel module: launching bootstrap」，说明 hook 成功但 insmod 失败：重启后改走 Timer / GhostLock，不要反复重跑同一条链。", fontSize = 12.sp, color = ObsidianColors.AccentAmber)
         }
 
         // 搜索框（不依赖 material3）

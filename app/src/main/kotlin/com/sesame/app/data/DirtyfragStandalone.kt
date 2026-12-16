@@ -71,15 +71,38 @@ internal object DirtyfragStandalone {
         selectedManagerPackage: String?,
         onLog: (String) -> Unit,
     ): Int {
+        val release = System.getProperty("os.version").orEmpty()
+        val verdict = RootChainPlanner.analyze(release, Build.MANUFACTURER.orEmpty())
+
         if (File("/dev/df").exists()) {
             if (suPresent()) {
-                onLog("already rooted this boot, nothing to do")
+                onLog("本次开机已有 root，无需重复执行")
                 return 0
             }
-            onLog("/dev/df exists but no su appeared: the hook already fired this boot.")
-            onLog("Reboot, then run once.")
-            return 2
+            onLog("诊断：/dev/df 已存在 —— 本次开机的 hook 已经触发过（one-shot 互斥）。")
+            onLog("上游明确：同一次开机第二次运行不可能成功。请重启手机后再跑一次。")
+            onLog("重启后建议改走：" + verdict.orderedChains.first())
+            return 3
         }
+
+        // 预检：把 PR#231 的 ko_target 大小问题提前暴露出来。
+        val koSize = 18944L
+        onLog("--- 路线诊断 ---")
+        verdict.reasons.forEach { onLog("· $it") }
+        onLog("建议顺序：" + verdict.orderedChains.joinToString(" → "))
+        val candidates = RootChainPlanner.koTargetCandidates
+            .mapNotNull { p -> runCatching { File(p).length() }.getOrNull()?.let { p to it } }
+        candidates.forEach { (p, sz) ->
+            onLog("ko_target 候选：$p (${sz} 字节)${if (sz < koSize) " ✘ 小于 ko" else " ✔"}")
+        }
+        val best = candidates.maxByOrNull { it.second }
+        if (best != null && best.second < koSize) {
+            onLog("警告：最大的 vendor 载体仍小于 dfroot.ko（$koSize 字节），页缓存覆写会跨过 EOF")
+        }
+        if (verdict.vendorGkiOnly) {
+            onLog("警告：厂商自编译 vendor 内核，dfroot.ko 可能无法 insmod；若日志停在「libc++: loading custom module」，请改走 Timer / GhostLock")
+        }
+        onLog("--- 开始执行 ---")
 
         val logTag = DeviceIdentity.systemProperty("persist.log.tag")
         if (logTag.isNotEmpty() && logTag[0].uppercaseChar() == 'S') {
@@ -143,14 +166,34 @@ internal object DirtyfragStandalone {
             val kmiLabel = matchKmi(System.getProperty("os.version").orEmpty())?.label ?: "auto"
             onLog("exec: libdfroot.so (KMI=$kmiLabel${if (isVivo) ", vr-disarm=auto" else ""})")
             val proc = ProcessBuilder(cmd).redirectErrorStream(true).start()
+            val seen = mutableListOf<String>()
             BufferedReader(InputStreamReader(proc.inputStream)).use { reader ->
                 var line: String? = reader.readLine()
                 while (line != null) {
+                    seen += line
                     onLog(line)
                     line = reader.readLine()
                 }
             }
             proc.waitFor()
+            diagnose(seen, verdict, onLog)
+            // 上游 FAQ：run window 70 秒，慢的 run 不要重跑，daemon 可能还在工作。
+            // native 的 marker 循环只有 10 秒，这里补上后续轮询再判定最终结果。
+            if (!suPresent()) {
+                onLog("诊断：native 已结束，继续轮询 su 最多 70 秒（上游 70 秒窗口）…")
+                for (i in 0 until 35) {
+                    Thread.sleep(2000)
+                    if (suPresent()) {
+                        onLog("✔ 迟到检测到 root（第 ${(i + 1) * 2} 秒）")
+                        return 0
+                    }
+                }
+            } else {
+                onLog("✔ 已检测到 root")
+                return 0
+            }
+            return if (seen.any { it.contains("libc++: loading custom module") } &&
+                seen.none { it.contains("kernel module: launching bootstrap") }) 4 else 2
         } finally {
             runCatching { transform.close() }
             runCatching { spiObj.close() }
@@ -158,9 +201,43 @@ internal object DirtyfragStandalone {
         }
     }
 
+    /** 精确判定：真正跑一次 su -c id 并看到 uid=0，而不只是看文件是否存在。 */
     private fun suPresent(): Boolean {
-        val paths = arrayOf("/system/bin/su", "/system/xbin/su", "/sbin/su", "/vendor/bin/su")
-        return paths.any { File(it).exists() }
+        return try {
+            val p = ProcessBuilder("su", "-c", "id").redirectErrorStream(true).start()
+            val out = p.inputStream.bufferedReader().use { it.readText() }
+            p.waitFor()
+            out.contains("uid=0")
+        } catch (_: Exception) {
+            val paths = arrayOf("/system/bin/su", "/system/xbin/su", "/sbin/su", "/vendor/bin/su")
+            paths.any { File(it).exists() }
+        }
+    }
+
+    /** 依据 native 的 marker 输出，把「hook 触发但 LKM 没起来」翻成中文结论。 */
+    private fun diagnose(lines: List<String>, verdict: RootChainPlanner.Verdict, onLog: (String) -> Unit) {
+        val hookFired = lines.any { it.contains("libc++: loading custom module") }
+        val lkmLoaded = lines.any { it.contains("kernel module: launching bootstrap") }
+        val success = lines.any { it.contains("ksud start: SUCCESS") }
+        val timeout = lines.any { it.contains("timeout: ERROR") }
+        onLog("--- 执行诊断 ---")
+        when {
+            success -> onLog("✔ 全链路成功：内核模块已加载，ksud 已启动")
+            hookFired && !lkmLoaded -> {
+                onLog("✘ hook 已触发（/dev/df 被创建），但 dfroot.ko 没有加载（缺 /dev/dfm0）")
+                onLog("含义：页缓存补丁、crash_dump64、shellcode 全部成功，失败发生在 insmod 阶段")
+                if (verdict.vendorGkiOnly) {
+                    onLog("最可能原因：厂商自编译 vendor 内核的 vermagic / MODVERSIONS 与预编译 KMI 模块不匹配")
+                    onLog("这不是重启能解决的；请改走：" + verdict.orderedChains.filterNot { it.startsWith("DirtyFrag") }.joinToString(" → "))
+                } else {
+                    onLog("请检查 ko_target 候选是否足够大（PR#231），以及 dmesg 中的 module_load 拒绝")
+                }
+                onLog("本次开机的 /dev/df 已占用，重启后只跑一次；重启后建议先试 " + verdict.orderedChains.first())
+            }
+            timeout -> onLog("✘ marker 等待超时（native 窗口 10 秒，已补 70 秒轮询仍无 root）")
+            !hookFired -> onLog("✘ hook 未触发：检查开发者选项「日志缓冲区大小」是否 Off、以及内核是否含官方缓解")
+            else -> onLog("✘ 链路未完成，请复制日志到上游 issue 对照")
+        }
     }
 
     private fun findManagerWithKsud(ctx: Context, preferred: String?): ApplicationInfo? {
