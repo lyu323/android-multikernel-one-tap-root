@@ -37,3 +37,16 @@ APK=
 + '[' -n '' ']'
 + ls -lh apk/
 total 0
++ mkdir -p apk
++ BT=/usr/local/lib/android/sdk/build-tools/37.0.0
++ base64 -d signing/release_key.b64
+++ find build -name '*.apk'
+++ grep -v unsigned
+++ head -1
+find: ‘build’: No such file or directory
++ APK=
++ echo APK=
+APK=
++ '[' -n '' ']'
++ ls -lh apk/
+total 0
