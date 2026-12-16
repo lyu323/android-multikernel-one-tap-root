@@ -5,8 +5,9 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -15,14 +16,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,12 +28,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.sesame.app.R
+import top.yukonga.miuix.kmp.basic.Text
 
 /** 收录的上游提权项目（仓库、漏洞链、中文说明）。 */
 private data class ToolProject(
@@ -76,7 +75,6 @@ private val PROJECTS = listOf(
     ToolProject("KSuRoot", "nmsglmg/temproot-tools-backup", "43499", "机型专用载荷社区备份包"),
     ToolProject("XRING-KSU", "玄戒 O1 系列", "CVE-2026-99491", "小米平板 7S Pro / 15S Pro"),
     ToolProject("GTPro-TempRoot", "uhid 链", "CVE-2026-99491", "荣耀 GT Pro / /dev/uhid"),
-    ToolProject("WysseTemp / Honor Pad", "WysseTemp", "98260", "MagicOS 10 / Android 16"),
     ToolProject("Oplus 多机型", "touchscale/Oplus-Multi-Root", "99491", "Find N5 / Ace 6 / 6.6.118 专用"),
 )
 
@@ -94,12 +92,15 @@ internal fun ToolsTabScreen() {
     var query by remember { mutableStateOf("") }
     var expanded by remember { mutableStateOf<String?>(null) }
 
-    val counts = remember {
-        ASSET_GROUPS.associate { (dir, _) ->
-            dir to (runCatching { context.assets.list(dir)?.size ?: 0 }.getOrDefault(0))
+    val groups = remember {
+        ASSET_GROUPS.associate { (dir, label) ->
+            dir to Pair(
+                label,
+                runCatching { context.assets.list(dir)?.sorted() ?: emptyList() }.getOrDefault(emptyList()),
+            )
         }
     }
-    val total = counts.values.sum()
+    val total = groups.values.sumOf { it.second.size }
     val clipboard = remember { context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager }
 
     Column(
@@ -108,7 +109,7 @@ internal fun ToolsTabScreen() {
             .background(ObsidianColors.Bg)
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text("工具库", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = ObsidianColors.TextWhite)
         Text(
@@ -116,7 +117,6 @@ internal fun ToolsTabScreen() {
             fontSize = 13.sp, color = ObsidianColors.TextMuted,
         )
 
-        // 统计卡片
         Card {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 StatItem("内置资产", "$total 项")
@@ -130,35 +130,37 @@ internal fun ToolsTabScreen() {
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(label, fontSize = 13.sp, color = ObsidianColors.TextMuted)
-                    Text("${counts[dir] ?: 0}", fontSize = 13.sp, color = ObsidianColors.AccentBlue, fontWeight = FontWeight.SemiBold)
+                    Text("${groups[dir]?.second?.size ?: 0}", fontSize = 13.sp, color = ObsidianColors.AccentBlue, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
 
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            label = { Text("搜索项目名 / 仓库 / 漏洞链 / 资产文件") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedTextColor = ObsidianColors.TextWhite,
-                unfocusedTextColor = ObsidianColors.TextWhite,
-                focusedBorderColor = ObsidianColors.AccentBlue,
-                unfocusedBorderColor = ObsidianColors.Divider,
-                focusedLabelColor = ObsidianColors.AccentBlue,
-                unfocusedLabelColor = ObsidianColors.TextMuted,
-            ),
-        )
+        // 搜索框（不依赖 material3）
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .background(ObsidianColors.Card)
+                .border(1.dp, ObsidianColors.Border, RoundedCornerShape(12.dp))
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+        ) {
+            Text("搜索项目 / 仓库 / 漏洞链 / 资产文件", fontSize = 11.sp, color = ObsidianColors.TextMuted)
+            Spacer(Modifier.height(6.dp))
+            BasicTextField(
+                value = query,
+                onValueChange = { query = it },
+                singleLine = true,
+                textStyle = TextStyle(color = ObsidianColors.TextWhite, fontSize = 14.sp),
+                cursorBrush = SolidColor(ObsidianColors.AccentBlue),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
 
-        // 资产分组浏览
         Text("内置资产", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = ObsidianColors.TextWhite)
         ASSET_GROUPS.forEach { (dir, label) ->
-            val files = remember(dir) {
-                runCatching { context.assets.list(dir)?.sorted() ?: emptyList() }.getOrDefault(emptyList())
-            }
-            val shown = if (query.isBlank()) files.take(6)
-            else files.filter { it.contains(query, true) }.take(30)
+            val files = groups[dir]?.second ?: emptyList()
+            val matched = if (query.isBlank()) files else files.filter { it.contains(query, true) }
+            val list = if (expanded == dir) matched.take(80) else matched.take(6)
             Card {
                 Row(
                     Modifier.fillMaxWidth(),
@@ -166,11 +168,13 @@ internal fun ToolsTabScreen() {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text("$label  ·  ${files.size} 项", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = ObsidianColors.TextWhite)
-                    TextButton(onClick = { expanded = if (expanded == dir) null else dir }) {
-                        Text(if (expanded == dir) "收起" else "展开", color = ObsidianColors.AccentBlue, fontSize = 12.sp)
-                    }
+                    Text(
+                        if (expanded == dir) "收起" else "展开",
+                        fontSize = 12.sp,
+                        color = ObsidianColors.AccentBlue,
+                        modifier = Modifier.clickable { expanded = if (expanded == dir) null else dir },
+                    )
                 }
-                val list = if (expanded == dir) (if (query.isBlank()) files.take(80) else shown) else shown
                 list.forEach { f ->
                     Text(
                         "· ${f.take(96)}",
@@ -181,10 +185,10 @@ internal fun ToolsTabScreen() {
                     )
                 }
                 if (list.isEmpty()) Text("无匹配项", fontSize = 12.sp, color = ObsidianColors.TextMuted)
+                if (matched.size > list.size) Text("… 还有 ${matched.size - list.size} 项", fontSize = 11.sp, color = ObsidianColors.AccentBlue)
             }
         }
 
-        // 项目清单
         Text("收录的提权项目", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = ObsidianColors.TextWhite)
         val projects = PROJECTS.filter {
             query.isBlank() || listOf(it.name, it.repo, it.chain, it.note).any { s -> s.contains(query, true) }
@@ -198,10 +202,15 @@ internal fun ToolsTabScreen() {
                 Text(p.note, fontSize = 12.sp, color = ObsidianColors.TextMuted)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Text(p.chain, fontSize = 11.sp, color = ObsidianColors.AccentGreen)
-                    TextButton(onClick = {
-                        clipboard.setPrimaryClip(ClipData.newPlainText("repo", p.repo))
-                        Toast.makeText(context, "已复制：" + p.repo, Toast.LENGTH_SHORT).show()
-                    }) { Text("复制仓库", fontSize = 12.sp, color = ObsidianColors.AccentBlue) }
+                    Text(
+                        "复制仓库",
+                        fontSize = 12.sp,
+                        color = ObsidianColors.AccentBlue,
+                        modifier = Modifier.clickable {
+                            clipboard.setPrimaryClip(ClipData.newPlainText("repo", p.repo))
+                            Toast.makeText(context, "已复制：" + p.repo, Toast.LENGTH_SHORT).show()
+                        },
+                    )
                 }
             }
         }
@@ -217,6 +226,7 @@ private fun Card(content: @Composable ColumnScope.() -> Unit) {
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
             .background(ObsidianColors.Card)
+            .border(1.dp, ObsidianColors.Border, RoundedCornerShape(14.dp))
             .padding(14.dp),
         content = content,
     )
