@@ -16,6 +16,8 @@ package com.sesame.app.data
  */
 internal object RootChainPlanner {
 
+    enum class Action { RUN, GENERATE, SHIZUKU }
+
     data class Verdict(
         /** release 里只有 `-gki` 而没有 androidNN- 前缀：厂商自编译 vendor 内核。 */
         val vendorGkiOnly: Boolean,
@@ -24,6 +26,10 @@ internal object RootChainPlanner {
         val reasons: List<String>,
         /** 中文路线名，按建议顺序。 */
         val orderedChains: List<String>,
+        /** 预编译 KMI 模块在本机已证实加载不了，主按钮不应再默认跑它。 */
+        val dirtyfragLikelyFutile: Boolean = false,
+        /** 主按钮应该做什么，而不是盲目 RUN。 */
+        val recommendedAction: Action = Action.RUN,
     )
 
     /** 上游修复线，与 SupportStatus.fixedKernelFloorFor 的 GHOSTLOCK 表一致。 */
@@ -70,10 +76,23 @@ internal object RootChainPlanner {
             chains += "InfinityCore Timer（CVE-2026-98260）"
             chains += "Shark-en（98260 / 99491）"
         }
-        return Verdict(vendorGkiOnly, branch, ghostlockFixed, reasons, chains)
+        val futile = vendorGkiOnly
+        val action = when {
+            futile -> Action.GENERATE
+            else -> Action.RUN
+        }
+        return Verdict(
+            vendorGkiOnly, branch, ghostlockFixed, reasons, chains,
+            dirtyfragLikelyFutile = futile,
+            recommendedAction = action,
+        )
     }
 
-    /** dfroot.ko 需要写进某个 vendor_file 的页缓存；候选必须 >= ko 大小。 */
+    /**
+     * dfroot.ko 需要写进某个 vendor_file 的页缓存；候选必须 >= ko 大小。
+     * 注意：untrusted_app 域对这些 vendor_file 通常 stat 不到（返回 0），
+     * 大小以 native 侧 crash_dump 桥读到的为准，App 只列路径不据此下结论。
+     */
     val koTargetCandidates = listOf(
         "/vendor/lib64/libbinderdebug.so",
         "/vendor/lib64/libstagefrighthw.so",

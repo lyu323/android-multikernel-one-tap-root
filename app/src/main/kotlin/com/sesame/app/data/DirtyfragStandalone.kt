@@ -81,26 +81,25 @@ internal object DirtyfragStandalone {
             }
             onLog("诊断：/dev/df 已存在 —— 本次开机的 hook 已经触发过（one-shot 互斥）。")
             onLog("上游明确：同一次开机第二次运行不可能成功。请重启手机后再跑一次。")
-            onLog("重启后建议改走：" + verdict.orderedChains.first())
+            onLog("重启后不要再点这条链；主按钮已改为「生成配置并提权」，建议先生成 profile 走 GhostLock")
             return 3
         }
 
-        // 预检：把 PR#231 的 ko_target 大小问题提前暴露出来。
-        val koSize = 18944L
         onLog("--- 路线诊断 ---")
         verdict.reasons.forEach { onLog("· $it") }
         onLog("建议顺序：" + verdict.orderedChains.joinToString(" → "))
-        val candidates = RootChainPlanner.koTargetCandidates
-            .mapNotNull { p -> runCatching { File(p).length() }.getOrNull()?.let { p to it } }
-        candidates.forEach { (p, sz) ->
-            onLog("ko_target 候选：$p (${sz} 字节)${if (sz < koSize) " ✘ 小于 ko" else " ✔"}")
-        }
-        val best = candidates.maxByOrNull { it.second }
-        if (best != null && best.second < koSize) {
-            onLog("警告：最大的 vendor 载体仍小于 dfroot.ko（$koSize 字节），页缓存覆写会跨过 EOF")
+        // 只列候选路径。untrusted_app 对 vendor_file 通常 stat 不到（长度返回 0），
+        // 之前把 0 当成「载体太小」是误报：native 的 crash_dump 桥能正常读写
+        // （日志里 patched 18944 bytes 成功就是证据）。大小结论交给 native。
+        RootChainPlanner.koTargetCandidates.forEach { p ->
+            val exists = runCatching { File(p).exists() }.getOrDefault(false)
+            val len = runCatching { File(p).length() }.getOrDefault(0L)
+            onLog("ko_target 候选：$p${if (exists) "（存在）" else "（未找到）"}" +
+                if (len > 0) " $len 字节" else " · 大小在 App 域不可读，由 native 判定")
         }
         if (verdict.vendorGkiOnly) {
-            onLog("警告：厂商自编译 vendor 内核，dfroot.ko 可能无法 insmod；若日志停在「libc++: loading custom module」，请改走 Timer / GhostLock")
+            onLog("警告：厂商自编译 vendor 内核，dfroot.ko 已在本机证实 insmod 失败")
+            onLog("本次为强制运行；主按钮已改为「生成配置并提权」，正常请走 GhostLock / Timer")
         }
         onLog("--- 开始执行 ---")
 

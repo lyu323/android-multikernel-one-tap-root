@@ -53,6 +53,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sesame.app.R
+import com.sesame.app.data.RootChainPlanner
 import com.sesame.app.data.profile.RouteCarriers
 import com.sesame.app.domain.model.ShizukuStatus
 import com.sesame.app.ui.state.HomeActions
@@ -343,14 +344,30 @@ private fun statusCopy(state: SessionState, status: SupportStatus): StatusCopy {
             action = BarAction.Run,
         )
 
-        is SupportStatus.DirtyFragReady -> StatusCopy(
-            kind = StatusKind.Success,
-            title = stringResource(R.string.dirtyfrag_ready_title),
-            summary = stringResource(R.string.dirtyfrag_ready_summary, status.kmi),
-            detail = stringResource(R.string.dirtyfrag_ready_detail),
-            barLabel = stringResource(R.string.action_run),
-            action = BarAction.Run,
-        )
+        is SupportStatus.DirtyFragReady -> {
+            // 厂商自编译 vendor 内核上，预编译 KMI 模块已证实 insmod 失败
+            // （DirtyFrag#227 / Neo8#5）。主按钮不再默认跑这条链，
+            // 改为直接进「生成配置」→ 现场 profile → GhostLock。
+            val verdict = RootChainPlanner.analyze(
+                state.device.kernelRelease,
+                android.os.Build.MANUFACTURER.orEmpty(),
+            )
+            if (verdict.dirtyfragLikelyFutile) StatusCopy(
+                kind = StatusKind.Pending,
+                title = stringResource(R.string.vendor_kernel_title),
+                summary = stringResource(R.string.vendor_kernel_summary, verdict.branch),
+                detail = stringResource(R.string.vendor_kernel_detail),
+                barLabel = stringResource(R.string.action_generate_and_root),
+                action = BarAction.Generate,
+            ) else StatusCopy(
+                kind = StatusKind.Success,
+                title = stringResource(R.string.dirtyfrag_ready_title),
+                summary = stringResource(R.string.dirtyfrag_ready_summary, status.kmi),
+                detail = stringResource(R.string.dirtyfrag_ready_detail),
+                barLabel = stringResource(R.string.action_run),
+                action = BarAction.Run,
+            )
+        }
 
         is SupportStatus.AccessPending -> StatusCopy(
             kind = StatusKind.Pending,

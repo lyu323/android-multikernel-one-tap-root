@@ -1407,6 +1407,18 @@ class GhostlockViewModel(
             onStatusClick()
             return
         }
+        // 防御：即便从别处触发，也不在厂商自编译内核上默认重跑
+        // 已证实 insmod 失败的 DirtyFrag LKM。
+        if (status is SupportStatus.DirtyFragReady && verdict.dirtyfragLikelyFutile) {
+            appendLog("已跳过 DirtyFrag LKM：本机 KMI 模块不匹配，重启也不会改变")
+            appendLog("请从本机 OTA / boot.img 现场生成 profile 走 GhostLock，或启动 Shizuku 走 Timer")
+            showNotice(
+                titleRes = R.string.vendor_kernel_title,
+                messageRes = R.string.vendor_kernel_notice,
+            )
+            onOpenGeneration()
+            return
+        }
         when {
             resolvedProfile?.selectedRoute == Timer98260.BLOCK_KEY -> onRunTimer()
             status is SupportStatus.SharkReady -> runSharkRoute()

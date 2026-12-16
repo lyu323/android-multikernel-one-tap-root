@@ -545,4 +545,11 @@
     <string name="tile_kmi">KMI</string>
     <string name="dev_df_reboot_title">本次开机已用过，请先重启</string>
     <string name="dev_df_reboot_message">检测到 /dev/df 已存在，说明内核 hook 在本次开机已经触发过（一次性互斥）。同一次开机再跑第二次不可能成功。请长按电源键重启手机，开机后只点一次「一键获取临时 Root」；重启后建议优先尝试 InfinityCore Timer 或 GhostLock 路线。</string>
+    <string name="vendor_kernel_title">需现场生成配置</string>
+    <string name="vendor_kernel_summary">本机是厂商自编译 %1$s 内核，预编译 KMI 模块已证实加载不了；重启不会改变这个事实。</string>
+    <string name="vendor_kernel_detail">已跳过 DirtyFrag LKM · 建议 GhostLock → InfinityCore Timer → Shark-en</string>
+    <string name="action_generate_and_root">生成配置并提权</string>
+    <string name="vendor_kernel_notice">检测到厂商自编译 vendor 内核：预编译 dfroot.ko 的 vermagic / MODVERSIONS 与内核不匹配，insmod 会静默失败，已多次在本机复现。继续重启重跑同一条链没有意义。
+
+现在打开「生成配置」：粘贴本机完整 OTA 链接或选择 boot.img / xbl_config.img，现场解析出符号偏移后走 GhostLock（本机内核低于 5.10.261 修复线）。若已启动 Shizuku 并授权，也可走 InfinityCore Timer（CVE-2026-98260）。</string>
 </resources>

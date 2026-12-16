@@ -148,6 +148,10 @@ internal fun ToolsTabScreen() {
             Spacer(Modifier.height(6.dp))
             Text("建议顺序", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = ObsidianColors.AccentGreen)
             verdict.orderedChains.forEachIndexed { i, c -> Text("${i + 1}. $c", fontSize = 12.sp, color = ObsidianColors.TextSecondary) }
+            if (verdict.dirtyfragLikelyFutile) {
+                Spacer(Modifier.height(6.dp))
+                Text("主按钮已改为「生成配置并提权」：不再默认重跑已证实失败的 DirtyFrag LKM；重启不会改变 KMI 模块不匹配这个事实。", fontSize = 12.sp, color = ObsidianColors.AccentAmber)
+            }
         }
 
         Card {
