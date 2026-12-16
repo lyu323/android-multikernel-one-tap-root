@@ -45,6 +45,7 @@ jobs:
       - name: Build debug APK
         run: |
           {
+            set -o pipefail
             set -x
             echo "sdk.dir=$ANDROID_HOME" > local.properties
             echo "ndk.dir=$ANDROID_HOME/ndk/28.2.13676358" >> local.properties
