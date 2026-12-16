@@ -70,7 +70,9 @@ HANDOFF_SH := core/handoff/handoff.sh
 HANDOFF_HDR := $(NATIVE_BUILD_DIR)/handoff_script.h
 
 $(HANDOFF_HDR): $(HANDOFF_SH) Makefile
-	@true
+	@mkdir -p $(dir $@)
+	@sh -n $(HANDOFF_SH)
+	@python3 ../tools/gen_handoff_header.py $(HANDOFF_SH) $@
 
 # --- compat carrier helper (AArch32) ---------------------------------------
 # A static armv7 executable shipped as libghostlock32.so beside the arm64
