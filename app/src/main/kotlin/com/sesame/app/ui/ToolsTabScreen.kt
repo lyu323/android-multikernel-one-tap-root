@@ -79,11 +79,11 @@ private val PROJECTS = listOf(
 )
 
 private val ASSET_GROUPS = listOf(
-    "kernel_profiles" to "内核配置（.conf）",
-    "kernel_modules" to "KMI 内核模块（.ko）",
-    "symbol_tables" to "内核符号表（.txt）",
-    "uhid_profiles" to "UHID / 定时器配置（.json）",
-    "native_sources" to "上游源码资料",
+    "toolkit/kernel_profiles" to "内核配置（.conf）",
+    "toolkit/kernel_modules" to "KMI 内核模块（.ko）",
+    "toolkit/symbol_tables" to "内核符号表（.txt）",
+    "toolkit/uhid_profiles" to "UHID / 定时器配置（.json）",
+    "toolkit/native_sources" to "上游源码资料",
 )
 
 @Composable

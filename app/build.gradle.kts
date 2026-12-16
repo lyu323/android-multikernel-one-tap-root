@@ -96,9 +96,12 @@ android {
     sourceSets {
         named("main") {
             kotlin.directories.add(buildInfoSrc.get().asFile.absolutePath)
-            // 把仓库根 extra/ 下的内核配置、KMI 模块、符号表与 UHID 配置
-            // 原样打进 APK assets，供「工具库」页离线浏览。
-            assets.srcDirs("../extra")
+            // 扩展资产放到独立目录 toolkit/，避免与内置的 kernel_profiles/
+            // 合并后被 profile 解析器误当成内置配置加载。
+            assets.srcDirs(
+                rootProject.layout.buildDirectory
+                    .dir("generated/toolkitAssets").get().asFile,
+            )
         }
     }
     val properties = Properties()
@@ -182,8 +185,16 @@ tasks.withType<Test>().configureEach {
     dependsOn(":profile-core:exportKernelProfiles")
 }
 
+// 构建期把仓库根 extra/ 同步到 assets/toolkit/：不重复提交文件，
+// 也不与 app 自带的 kernel_profiles/ 内置配置混在一起。
+val syncToolkitAssets = tasks.register<Sync>("syncToolkitAssets") {
+    from(rootProject.file("extra"))
+    into(rootProject.layout.buildDirectory.dir("generated/toolkitAssets/toolkit"))
+}
+
 tasks.named("preBuild") {
     dependsOn(generateBuildInfo)
+    dependsOn(syncToolkitAssets)
 }
 
 /* The arm64 native payload is only needed by the tasks that merge/package the
